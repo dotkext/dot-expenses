@@ -86,7 +86,7 @@ function SidebarBrand({ collapsed, onExpand }: { collapsed: boolean; onExpand: (
         <button
           type="button"
           onClick={onExpand}
-          className="grid size-12 place-items-center rounded-full bg-foreground text-background transition-transform hover:scale-[1.03]"
+          className="grid size-11 place-items-center rounded-full bg-foreground text-background transition-transform hover:scale-[1.03]"
           aria-label={t("nav.expandSidebar")}
         >
           <Banknote className="size-5" />
@@ -97,11 +97,11 @@ function SidebarBrand({ collapsed, onExpand }: { collapsed: boolean; onExpand: (
 
   return (
     <div className="flex items-center gap-3 border-b border-border/60 px-4 py-5">
-      <div className="grid size-12 shrink-0 place-items-center rounded-full bg-foreground text-background">
+      <div className="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background">
         <Banknote className="size-5" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[22px] font-semibold tracking-tight">
+        <p className="truncate text-xl font-semibold tracking-tight">
           dot<span className="text-muted-foreground">Expenses</span>
         </p>
         <p className="truncate text-xs text-muted-foreground">{t("nav.workspaceSubtitle")}</p>
@@ -143,8 +143,8 @@ function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?
                 title={collapsed ? label : undefined}
                 className={({ isActive }) =>
                   cn(
-                    "group flex h-[54px] items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
-                    isActive && "bg-accent text-foreground",
+                    "group flex h-12 items-center gap-3 rounded-xl px-3 text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                    isActive && "bg-accent font-medium text-foreground",
                     collapsed && "justify-center px-0",
                   )
                 }
@@ -153,7 +153,7 @@ function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?
                   <>
                     <Icon
                       className={cn(
-                        "size-5 shrink-0",
+                        "size-[18px] shrink-0",
                         isActive ? "text-foreground" : "text-muted-foreground/80",
                       )}
                       strokeWidth={1.8}
@@ -240,11 +240,11 @@ function SidebarFooter({
           }}
           aria-label={t("nav.settings")}
           className={cn(
-            "flex h-[54px] w-full items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+            "flex h-12 w-full items-center gap-3 rounded-xl px-3 text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
             collapsed && "justify-center px-0",
           )}
         >
-          <Settings className="size-5 shrink-0" strokeWidth={1.8} aria-hidden />
+          <Settings className="size-[18px] shrink-0" strokeWidth={1.8} aria-hidden />
           {!collapsed && <span>{t("nav.settings")}</span>}
         </button>
       </div>
