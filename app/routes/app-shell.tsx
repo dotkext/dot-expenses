@@ -143,7 +143,7 @@ function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?
                 title={collapsed ? label : undefined}
                 className={({ isActive }) =>
                   cn(
-                    "group flex h-[52px] items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                    "group flex h-[54px] items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
                     isActive && "bg-accent text-foreground",
                     collapsed && "justify-center px-0",
                   )
@@ -193,14 +193,14 @@ function SidebarPlanCard({
       to="/budgets"
       className="mx-3 mb-3 block rounded-2xl bg-muted/65 p-4 transition-colors hover:bg-muted"
     >
-      <div className="flex items-center justify-between gap-2 text-sm font-medium">
+      <div className="flex items-center justify-between gap-2 text-[13px] font-medium">
         <span>{t("sidebar.monthlyPlan")}</span>
         <span className="tabular-nums text-muted-foreground">
           {totals.budgetTotal > 0 ? `${pct}%` : "—"}
         </span>
       </div>
       <Progress value={pct} className="mt-3 h-1.5 [&>div]:bg-primary" />
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
         {totals.budgetTotal > 0
           ? t("sidebar.planUsage", {
               spent: fmtMoney(totals.spentTotal, currency),
@@ -208,7 +208,7 @@ function SidebarPlanCard({
             })
           : t("sidebar.noPlan")}
       </p>
-      <span className="mt-2 inline-flex text-xs font-medium text-foreground">
+      <span className="mt-2 inline-flex text-[11px] font-medium text-foreground">
         {t("sidebar.viewBudgets")} →
       </span>
     </Link>
@@ -240,7 +240,7 @@ function SidebarFooter({
           }}
           aria-label={t("nav.settings")}
           className={cn(
-            "flex h-[52px] w-full items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+            "flex h-[54px] w-full items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
             collapsed && "justify-center px-0",
           )}
         >

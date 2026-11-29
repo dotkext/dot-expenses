@@ -194,7 +194,7 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
                       type="button"
                       onClick={() => setPage(item.id)}
                       className={cn(
-                        "flex h-[52px] items-center gap-3 rounded-xl px-3 text-left text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                        "flex h-[54px] items-center gap-3 rounded-xl px-3 text-left text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
                         active && "bg-accent text-foreground",
                       )}
                     >
@@ -218,7 +218,7 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
               <button
                 type="button"
                 onClick={() => setSettingsOpen(true)}
-                className="flex h-[52px] w-full items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
+                className="flex h-[54px] w-full items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
               >
                 <Settings className="size-5 shrink-0" strokeWidth={1.8} />
                 <span>{t("nav.settings")}</span>
@@ -229,14 +229,14 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
               onClick={() => setPage("budgets")}
               className="mx-3 mb-3 block rounded-2xl bg-muted/65 p-4 text-left transition-colors hover:bg-muted"
             >
-              <div className="flex items-center justify-between gap-2 text-sm font-medium">
+              <div className="flex items-center justify-between gap-2 text-[13px] font-medium">
                 <span>{t("sidebar.monthlyPlan")}</span>
                 <span className="tabular-nums text-muted-foreground">
                   {budgetTotals.total > 0 ? `${planPct}%` : "—"}
                 </span>
               </div>
               <ProgressBar value={planPct} className="mt-3 h-1.5" />
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
                 {budgetTotals.total > 0
                   ? t("sidebar.planUsage", {
                       spent: fmtMoney(budgetTotals.spent, boot.profile.currency),
@@ -244,7 +244,7 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
                     })
                   : t("sidebar.noPlan")}
               </p>
-              <span className="mt-2 inline-flex text-xs font-medium text-foreground">
+              <span className="mt-2 inline-flex text-[11px] font-medium text-foreground">
                 {t("sidebar.viewBudgets")} →
               </span>
             </button>
