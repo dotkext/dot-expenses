@@ -220,29 +220,31 @@ function SidebarPlanCard({
       : 0;
 
   return (
-    <Link
-      to="/budgets"
-      className="mx-3 mb-3 block rounded-2xl bg-muted/65 p-4 transition-colors hover:bg-muted"
-    >
-      <div className="flex items-center justify-between gap-2 text-[13px] font-medium">
-        <span>{t("sidebar.monthlyPlan")}</span>
-        <span className="tabular-nums text-muted-foreground">
-          {totals.budgetTotal > 0 ? `${pct}%` : "—"}
+    <div className="px-3 pb-3">
+      <Link
+        to="/budgets"
+        className="block w-full rounded-2xl bg-muted/65 p-4 transition-colors hover:bg-muted"
+      >
+        <div className="flex items-center justify-between gap-2 text-[13px] font-medium">
+          <span>{t("sidebar.monthlyPlan")}</span>
+          <span className="tabular-nums text-muted-foreground">
+            {totals.budgetTotal > 0 ? `${pct}%` : "—"}
+          </span>
+        </div>
+        <Progress value={pct} className="mt-3 h-1.5 [&>div]:bg-primary" />
+        <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+          {totals.budgetTotal > 0
+            ? t("sidebar.planUsage", {
+                spent: fmtMoney(totals.spentTotal, currency),
+                total: fmtMoney(totals.budgetTotal, currency),
+              })
+            : t("sidebar.noPlan")}
+        </p>
+        <span className="mt-2 inline-flex text-[11px] font-medium text-foreground">
+          {t("sidebar.viewBudgets")} →
         </span>
-      </div>
-      <Progress value={pct} className="mt-3 h-1.5 [&>div]:bg-primary" />
-      <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-        {totals.budgetTotal > 0
-          ? t("sidebar.planUsage", {
-              spent: fmtMoney(totals.spentTotal, currency),
-              total: fmtMoney(totals.budgetTotal, currency),
-            })
-          : t("sidebar.noPlan")}
-      </p>
-      <span className="mt-2 inline-flex text-[11px] font-medium text-foreground">
-        {t("sidebar.viewBudgets")} →
-      </span>
-    </Link>
+      </Link>
+    </div>
   );
 }
 

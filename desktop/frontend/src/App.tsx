@@ -246,30 +246,32 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
                 <span>{t("nav.settings")}</span>
               </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setPage("budgets")}
-              className="mx-3 mb-3 block rounded-2xl bg-muted/65 p-4 text-left transition-colors hover:bg-muted"
-            >
-              <div className="flex items-center justify-between gap-2 text-[13px] font-medium">
-                <span>{t("sidebar.monthlyPlan")}</span>
-                <span className="tabular-nums text-muted-foreground">
-                  {budgetTotals.total > 0 ? `${planPct}%` : "—"}
+            <div className="px-3 pb-3">
+              <button
+                type="button"
+                onClick={() => setPage("budgets")}
+                className="block w-full rounded-2xl bg-muted/65 p-4 text-left transition-colors hover:bg-muted"
+              >
+                <div className="flex items-center justify-between gap-2 text-[13px] font-medium">
+                  <span>{t("sidebar.monthlyPlan")}</span>
+                  <span className="tabular-nums text-muted-foreground">
+                    {budgetTotals.total > 0 ? `${planPct}%` : "—"}
+                  </span>
+                </div>
+                <ProgressBar value={planPct} className="mt-3 h-1.5" />
+                <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+                  {budgetTotals.total > 0
+                    ? t("sidebar.planUsage", {
+                        spent: fmtMoney(budgetTotals.spent, boot.profile.currency),
+                        total: fmtMoney(budgetTotals.total, boot.profile.currency),
+                      })
+                    : t("sidebar.noPlan")}
+                </p>
+                <span className="mt-2 inline-flex text-[11px] font-medium text-foreground">
+                  {t("sidebar.viewBudgets")} →
                 </span>
-              </div>
-              <ProgressBar value={planPct} className="mt-3 h-1.5" />
-              <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-                {budgetTotals.total > 0
-                  ? t("sidebar.planUsage", {
-                      spent: fmtMoney(budgetTotals.spent, boot.profile.currency),
-                      total: fmtMoney(budgetTotals.total, boot.profile.currency),
-                    })
-                  : t("sidebar.noPlan")}
-              </p>
-              <span className="mt-2 inline-flex text-[11px] font-medium text-foreground">
-                {t("sidebar.viewBudgets")} →
-              </span>
-            </button>
+              </button>
+            </div>
           </div>
         </aside>
 
