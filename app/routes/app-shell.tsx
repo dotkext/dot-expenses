@@ -137,7 +137,7 @@ function SidebarNav({
         {NAV_GROUPS.map((group) => (
           <div key={group.labelKey} className="grid gap-1">
             {!collapsed && (
-              <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+              <p className="px-3 pb-1 text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
                 {t(group.labelKey)}
               </p>
             )}
@@ -154,7 +154,7 @@ function SidebarNav({
                   title={collapsed ? label : undefined}
                   className={({ isActive }) =>
                     cn(
-                      "group relative flex h-12 items-center rounded-xl px-3 text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                      "group relative flex h-10 items-center rounded-xl px-3 text-[14px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
                       isActive && "font-medium text-foreground",
                       collapsed && "justify-center px-0",
                     )
@@ -182,7 +182,7 @@ function SidebarNav({
                       >
                         <Icon
                           className={cn(
-                            "size-[18px] shrink-0",
+                            "size-4 shrink-0",
                             isActive ? "text-foreground" : "text-muted-foreground/80",
                           )}
                           strokeWidth={1.8}
@@ -271,11 +271,11 @@ function SidebarFooter({
           }}
           aria-label={t("nav.settings")}
           className={cn(
-            "flex h-12 w-full items-center gap-3 rounded-xl px-3 text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+            "flex h-10 w-full items-center gap-3 rounded-xl px-3 text-[14px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
             collapsed && "justify-center px-0",
           )}
         >
-          <Settings className="size-[18px] shrink-0" strokeWidth={1.8} aria-hidden />
+          <Settings className="size-4 shrink-0" strokeWidth={1.8} aria-hidden />
           {!collapsed && <span>{t("nav.settings")}</span>}
         </button>
       </div>

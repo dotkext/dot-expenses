@@ -4,7 +4,6 @@ import {
   Banknote,
   CalendarClock,
   CalendarRange,
-  ChevronRight,
   LayoutDashboard,
   ListOrdered,
   ListTodo,
@@ -190,7 +189,7 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
             <LayoutGroup id="desktop-sidebar">
               {NAV_GROUPS.map((group) => (
                 <div key={group.labelKey} className="grid gap-1">
-                  <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                  <p className="px-3 pb-1 text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
                     {t(group.labelKey)}
                   </p>
                   {group.items.map((item) => {
@@ -202,7 +201,7 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
                         type="button"
                         onClick={() => setPage(item.id)}
                         className={cn(
-                          "relative flex h-12 items-center rounded-xl px-3 text-left text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                          "relative flex h-10 items-center rounded-xl px-3 text-left text-[14px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
                           active && "font-medium text-foreground",
                         )}
                       >
@@ -221,7 +220,7 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
                         <span className="relative z-10 flex min-w-0 items-center gap-3">
                           <Icon
                             className={cn(
-                              "size-[18px] shrink-0",
+                              "size-4 shrink-0",
                               active ? "text-foreground" : "text-muted-foreground/80",
                             )}
                             strokeWidth={1.8}
@@ -241,9 +240,9 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
               <button
                 type="button"
                 onClick={() => setSettingsOpen(true)}
-                className="flex h-12 w-full items-center gap-3 rounded-xl px-3 text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
+                className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-[14px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
               >
-                <Settings className="size-[18px] shrink-0" strokeWidth={1.8} />
+                <Settings className="size-4 shrink-0" strokeWidth={1.8} />
                 <span>{t("nav.settings")}</span>
               </button>
             </div>
@@ -277,8 +276,6 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <div className="flex items-center gap-2 px-5 py-4 md:px-8">
             <div className="flex min-w-0 items-center gap-2 rounded-full border border-border/70 bg-card px-3.5 py-1.5 text-sm shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:px-4 sm:py-2">
-              <span className="hidden text-muted-foreground sm:inline">{t("nav.workspace")}</span>
-              <ChevronRight className="hidden size-3.5 text-muted-foreground/60 sm:inline" />
               <motion.span
                 key={currentLabel}
                 initial={reduceMotion ? false : { opacity: 0, y: 2 }}
