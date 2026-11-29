@@ -424,6 +424,10 @@ export const fr = {
   "settings.rates.overridesTitle": "Surcharges manuelles",
   "settings.rates.overridesDescription":
     "1 unité de la devise = X {currency}. Prioritaire sur les taux automatiques — utile pour les devises non couvertes par la BCE.",
+  "settings.rates.listTitle": "Taux de conversion",
+  "settings.rates.listDescription": "1 unité de chaque devise convertie en {currency}.",
+  "settings.rates.noRates": "Aucun taux de conversion disponible.",
+  "settings.rates.manual": "Manuel",
   "settings.rates.none": "Aucune surcharge définie.",
   "settings.rates.removeAria": "Supprimer la surcharge pour {currency}",
   "settings.rates.rateLabel": "1 X = ? {currency}",

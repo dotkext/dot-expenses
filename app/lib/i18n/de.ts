@@ -386,6 +386,10 @@ export const de = {
   "settings.rates.overridesTitle": "Manuelle Kurse",
   "settings.rates.overridesDescription":
     "1 Einheit der Währung = X {currency}. Hat Vorrang vor automatischen Kursen – nützlich für Währungen, die die EZB nicht abdeckt.",
+  "settings.rates.listTitle": "Umrechnungskurse",
+  "settings.rates.listDescription": "1 Einheit jeder Währung umgerechnet in {currency}.",
+  "settings.rates.noRates": "Keine Umrechnungskurse verfügbar.",
+  "settings.rates.manual": "Manuell",
   "settings.rates.none": "Keine manuellen Kurse.",
   "settings.rates.removeAria": "Kurs für {currency} entfernen",
   "settings.rates.rateLabel": "1 X = ? {currency}",

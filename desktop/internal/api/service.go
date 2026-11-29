@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"net/http"
+	"sort"
 	"strings"
 	"time"
 
@@ -135,20 +136,53 @@ func (s *Service) GetRates() (RateInfo, error) {
 	if err != nil {
 		return RateInfo{}, err
 	}
-	_, fetched, available, _ := s.readRates()
+	cacheRates, fetched, available, _ := s.readRates()
 	rows, err := s.db().Query(`SELECT currency, rate FROM rate_overrides ORDER BY currency`)
 	if err != nil {
 		return RateInfo{}, err
 	}
 	defer rows.Close()
-	info := RateInfo{BaseCurrency: profile.Currency, FetchedAt: fetched, Available: available, Overrides: []RateOverrideInfo{}}
+	info := RateInfo{
+		BaseCurrency: profile.Currency,
+		FetchedAt:    fetched,
+		Available:    available,
+		Overrides:    []RateOverrideInfo{},
+		Rates:        []RateOverrideInfo{},
+	}
+	overrideMap := map[string]float64{}
 	for rows.Next() {
 		var o RateOverrideInfo
 		if err := rows.Scan(&o.Currency, &o.Rate); err != nil {
 			return RateInfo{}, err
 		}
 		info.Overrides = append(info.Overrides, o)
+		overrideMap[o.Currency] = o.Rate
 	}
+
+	baseRate, hasBase := cacheRates[profile.Currency]
+	currencies := map[string]bool{}
+	for currency := range cacheRates {
+		if currency != profile.Currency && len(currency) == 3 {
+			currencies[currency] = true
+		}
+	}
+	for currency := range overrideMap {
+		if currency != profile.Currency && len(currency) == 3 {
+			currencies[currency] = true
+		}
+	}
+	for currency := range currencies {
+		if override, ok := overrideMap[currency]; ok {
+			info.Rates = append(info.Rates, RateOverrideInfo{Currency: currency, Rate: override})
+			continue
+		}
+		if cached, ok := cacheRates[currency]; ok && cached != 0 && hasBase {
+			info.Rates = append(info.Rates, RateOverrideInfo{Currency: currency, Rate: baseRate / cached})
+		}
+	}
+	sort.Slice(info.Rates, func(i, j int) bool {
+		return info.Rates[i].Currency < info.Rates[j].Currency
+	})
 	return info, nil
 }
 

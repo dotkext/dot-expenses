@@ -419,6 +419,10 @@ export const en = {
   "settings.rates.overridesTitle": "Manual overrides",
   "settings.rates.overridesDescription":
     "1 unit of the currency = X {currency}. Takes priority over automatic rates — useful for currencies the ECB doesn't cover.",
+  "settings.rates.listTitle": "Conversion rates",
+  "settings.rates.listDescription": "1 unit of each currency converted to {currency}.",
+  "settings.rates.noRates": "No conversion rates available.",
+  "settings.rates.manual": "Manual",
   "settings.rates.none": "No overrides set.",
   "settings.rates.removeAria": "Remove {currency} override",
   "settings.rates.rateLabel": "1 X = ? {currency}",

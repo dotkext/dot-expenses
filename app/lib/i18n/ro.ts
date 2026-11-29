@@ -420,6 +420,10 @@ export const ro = {
   "settings.rates.overridesTitle": "Suprascrieri manuale",
   "settings.rates.overridesDescription":
     "1 unitate din monedă = X {currency}. Are prioritate față de cursurile automate — util pentru monede pe care BCE nu le acoperă.",
+  "settings.rates.listTitle": "Cursuri de conversie",
+  "settings.rates.listDescription": "1 unitate din fiecare monedă convertită în {currency}.",
+  "settings.rates.noRates": "Nu există cursuri de conversie disponibile.",
+  "settings.rates.manual": "Manual",
   "settings.rates.none": "Nicio suprascriere setată.",
   "settings.rates.removeAria": "Elimină suprascrierea pentru {currency}",
   "settings.rates.rateLabel": "1 X = ? {currency}",

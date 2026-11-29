@@ -384,6 +384,10 @@ export const es = {
   "settings.rates.overridesTitle": "Tasas manuales",
   "settings.rates.overridesDescription":
     "1 unidad de la moneda = X {currency}. Tienen prioridad sobre los tipos automáticos; útiles para monedas que el BCE no cubre.",
+  "settings.rates.listTitle": "Tasas de conversión",
+  "settings.rates.listDescription": "1 unidad de cada moneda convertida a {currency}.",
+  "settings.rates.noRates": "No hay tasas de conversión disponibles.",
+  "settings.rates.manual": "Manual",
   "settings.rates.none": "No hay tasas manuales.",
   "settings.rates.removeAria": "Quitar la tasa de {currency}",
   "settings.rates.rateLabel": "1 X = ? {currency}",

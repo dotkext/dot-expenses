@@ -91,6 +91,24 @@ export async function getRateInfo(userId: string, base: string): Promise<RateInf
     db.select().from(rateOverrides).where(eq(rateOverrides.userId, userId)),
   ]);
   const cache = cacheRows[0];
+  const cachedRates = (cache?.rates as Record<string, number> | undefined) ?? {};
+  const overrideMap = new Map(overrides.map((o) => [o.currency, toNumber(o.rate)]));
+  const currencies = new Set([...Object.keys(cachedRates), ...overrideMap.keys()]);
+  const baseRate = cachedRates[base];
+
+  const rates = [...currencies]
+    .filter((currency) => currency !== base && currency.length === 3)
+    .flatMap((currency) => {
+      const override = overrideMap.get(currency);
+      if (override != null) return [{ currency, rate: override }];
+      const cached = cachedRates[currency];
+      if (baseRate != null && cached != null && cached !== 0) {
+        return [{ currency, rate: baseRate / cached }];
+      }
+      return [];
+    })
+    .sort((a, b) => a.currency.localeCompare(b.currency));
+
   return {
     baseCurrency: base,
     fetchedAt: cache?.fetchedAt?.toISOString() ?? null,
@@ -98,6 +116,7 @@ export async function getRateInfo(userId: string, base: string): Promise<RateInf
     overrides: overrides
       .map((o) => ({ currency: o.currency, rate: toNumber(o.rate) }))
       .sort((a, b) => a.currency.localeCompare(b.currency)),
+    rates,
   };
 }
 

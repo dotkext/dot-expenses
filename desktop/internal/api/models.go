@@ -262,6 +262,7 @@ type RateInfo struct {
 	FetchedAt    string             `json:"fetchedAt"`
 	Available    bool               `json:"available"`
 	Overrides    []RateOverrideInfo `json:"overrides"`
+	Rates        []RateOverrideInfo `json:"rates"`
 }
 
 type RateOverrideInfo struct {

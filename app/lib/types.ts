@@ -201,6 +201,7 @@ export type RateInfo = {
   fetchedAt: string | null;
   available: boolean;
   overrides: Array<{ currency: string; rate: number }>;
+  rates: Array<{ currency: string; rate: number }>;
 };
 
 export type ApiOk = { ok: true };
