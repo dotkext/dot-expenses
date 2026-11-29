@@ -77,6 +77,15 @@ export const ro = {
   "nav.signOut": "Deconectează-te",
   "nav.quit": "Ieși",
   "nav.quickAdd": "Adăugare rapidă",
+  "nav.workspace": "Spațiu",
+  "nav.workspaceSubtitle": "Finanțe personale",
+  "nav.groupWorkspace": "Spațiu de lucru",
+  "nav.groupMoney": "Bani",
+
+  "sidebar.monthlyPlan": "Plan lunar",
+  "sidebar.planUsage": "{spent} din {total} cheltuit",
+  "sidebar.noPlan": "Încă nu există un buget lunar.",
+  "sidebar.viewBudgets": "Vezi bugetele",
 
   /* ---------------------------------------------------------------- */
   /* Authentication                                                    */
@@ -109,6 +118,9 @@ export const ro = {
   /* Dashboard                                                         */
   /* ---------------------------------------------------------------- */
   "dashboard.title": "Panou",
+  "dashboard.greeting": "Salut, {name}",
+  "dashboard.greetingSubtitle": "Iată cum se mișcă banii tăi luna aceasta.",
+  "dashboard.nextScheduled": "Următorul programat",
   "dashboard.amountsIn": "Sume în {currency}",
   "dashboard.otherCount": "Altele ({count})",
 
@@ -465,6 +477,7 @@ export const ro = {
   "widgets.income": "Venituri",
   "widgets.expenses": "Cheltuieli",
   "widgets.net": "Net",
+  "widgets.netThisMonth": "Net luna aceasta",
   "widgets.savingsRate": "Rata de economisire",
   "widgets.vsLastMonth": "{amount} față de luna trecută",
   "widgets.noDataLastMonth": "Nu există date pentru luna trecută",

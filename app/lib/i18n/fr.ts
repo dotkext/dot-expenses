@@ -77,6 +77,15 @@ export const fr = {
   "nav.signOut": "Se déconnecter",
   "nav.quit": "Quitter",
   "nav.quickAdd": "Ajout rapide",
+  "nav.workspace": "Espace",
+  "nav.workspaceSubtitle": "Finances personnelles",
+  "nav.groupWorkspace": "Espace de travail",
+  "nav.groupMoney": "Argent",
+
+  "sidebar.monthlyPlan": "Plan mensuel",
+  "sidebar.planUsage": "{spent} sur {total} dépensés",
+  "sidebar.noPlan": "Pas encore de budget mensuel.",
+  "sidebar.viewBudgets": "Voir les budgets",
 
   /* ---------------------------------------------------------------- */
   /* Authentication                                                    */
@@ -109,6 +118,9 @@ export const fr = {
   /* Dashboard                                                         */
   /* ---------------------------------------------------------------- */
   "dashboard.title": "Tableau de bord",
+  "dashboard.greeting": "Bonjour, {name}",
+  "dashboard.greetingSubtitle": "Voici comment votre argent évolue ce mois-ci.",
+  "dashboard.nextScheduled": "Prochain prévu",
   "dashboard.amountsIn": "Montants en {currency}",
   "dashboard.otherCount": "Autres ({count})",
 
@@ -469,6 +481,7 @@ export const fr = {
   "widgets.income": "Revenus",
   "widgets.expenses": "Dépenses",
   "widgets.net": "Net",
+  "widgets.netThisMonth": "Net ce mois-ci",
   "widgets.savingsRate": "Taux d’épargne",
   "widgets.vsLastMonth": "{amount} par rapport au mois dernier",
   "widgets.noDataLastMonth": "Aucune donnée le mois dernier",

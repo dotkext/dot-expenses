@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { Route } from "./+types/transactions";
-import { ChevronLeft, ChevronRight, Plus, Repeat, Search, SlidersHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, Repeat, Search, SlidersHorizontal } from "lucide-react";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { useAccounts } from "@/components/features/account-select";
 import { useCategories } from "@/components/features/category-select";
 import { CategoryIcon } from "@/components/features/category-icon";
@@ -27,7 +28,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { currentMonth, monthRange } from "@/lib/dates";
-import { useUiStore } from "@/stores/ui";
 import { listTransactions } from "@/server/transactions.service";
 import { requireAuth } from "@/server/auth.service";
 
@@ -61,7 +61,6 @@ export default function TransactionsPage({ loaderData }: Route.ComponentProps) {
   const { t, fmtDateShort, fmtMoney } = useI18n();
   const { result, month } = loaderData;
   const [searchParams, setSearchParams] = useSearchParams();
-  const openQuickAdd = useUiStore((s) => s.openQuickAdd);
 
   // Local mirrors of URL params for smooth typing
   const [q, setQ] = useState(searchParams.get("q") ?? "");
@@ -122,11 +121,11 @@ export default function TransactionsPage({ loaderData }: Route.ComponentProps) {
   const pageCount = Math.max(1, Math.ceil(result.total / result.pageSize));
 
   return (
-    <div className="mx-auto grid max-w-[1200px] gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("tx.title")}</h1>
-          <p className="text-sm text-muted-foreground">
+    <div className="mx-auto grid max-w-[1400px] gap-6 pt-2">
+      <PageHeader
+        title={t("tx.title")}
+        description={
+          <>
             {result.total === 1
               ? t("tx.countOne", { count: result.total })
               : t("tx.countMany", { count: result.total })}
@@ -146,13 +145,9 @@ export default function TransactionsPage({ loaderData }: Route.ComponentProps) {
                 </span>
               </>
             )}
-          </p>
-        </div>
-        <Button size="sm" className="gap-2" onClick={() => openQuickAdd()}>
-          <Plus className="size-4" aria-hidden />
-          {t("nav.add")}
-        </Button>
-      </header>
+          </>
+        }
+      />
 
       {/* Filter bar */}
       <div className="flex flex-wrap items-center gap-2">

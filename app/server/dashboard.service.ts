@@ -244,17 +244,13 @@ export async function getDashboardSummary(user: User, month: string): Promise<Da
 /* ------------------------------------------------------------------ */
 
 export const DEFAULT_LAYOUT: WidgetLayoutItem[] = [
-  { i: "income", x: 0, y: 0, w: 3, h: 2, minW: 2, minH: 2 },
-  { i: "expenses", x: 3, y: 0, w: 3, h: 2, minW: 2, minH: 2 },
-  { i: "net", x: 6, y: 0, w: 3, h: 2, minW: 2, minH: 2 },
-  { i: "savings", x: 9, y: 0, w: 3, h: 2, minW: 2, minH: 2 },
-  { i: "cashflow", x: 0, y: 2, w: 7, h: 6, minW: 4, minH: 4 },
-  { i: "categories", x: 7, y: 2, w: 5, h: 6, minW: 3, minH: 4 },
-  { i: "trend", x: 0, y: 8, w: 7, h: 6, minW: 4, minH: 4 },
-  { i: "budgets", x: 7, y: 8, w: 5, h: 6, minW: 3, minH: 4 },
-  { i: "recent", x: 0, y: 14, w: 7, h: 7, minW: 4, minH: 4 },
-  { i: "upcoming", x: 7, y: 14, w: 5, h: 7, minW: 3, minH: 4 },
-  { i: "accounts", x: 0, y: 21, w: 12, h: 4, minW: 4, minH: 3 },
+  { i: "net", x: 0, y: 0, w: 8, h: 6, minW: 4, minH: 5 },
+  { i: "savings", x: 8, y: 0, w: 4, h: 6, minW: 3, minH: 5 },
+  { i: "cashflow", x: 0, y: 6, w: 8, h: 6, minW: 4, minH: 4 },
+  { i: "budgets", x: 8, y: 6, w: 4, h: 6, minW: 3, minH: 4 },
+  { i: "recent", x: 0, y: 12, w: 8, h: 7, minW: 4, minH: 4 },
+  { i: "upcoming", x: 8, y: 12, w: 4, h: 7, minW: 3, minH: 4 },
+  { i: "accounts", x: 0, y: 19, w: 12, h: 4, minW: 4, minH: 3 },
 ];
 
 export async function getLayout(userId: string): Promise<WidgetLayoutItem[]> {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { GripVertical, Plus, RotateCcw, X } from "lucide-react";
+import { GripVertical, Plus, RotateCcw, X, type LucideIcon } from "lucide-react";
 import { GridLayout, useContainerWidth } from "react-grid-layout";
 import "react-grid-layout/css/styles.css";
 
@@ -59,7 +59,10 @@ function normalizeLayout(saved: WidgetLayoutItem[]): WidgetLayoutItem[] {
     });
 
   // Widgets added to the app after the layout was saved are appended below.
+  // Widgets that are not part of the default dashboard stay available from the
+  // "Add widget" menu without being re-added on every load.
   for (const def of WIDGETS) {
+    if (def.hiddenByDefault) continue;
     if (!merged.some((item) => item.i === def.id)) {
       const maxY = merged.reduce((max, item) => Math.max(max, item.y + item.h), 0);
       merged.push({ ...def.default, i: def.id, y: maxY });
@@ -72,18 +75,23 @@ function normalizeLayout(saved: WidgetLayoutItem[]): WidgetLayoutItem[] {
 }
 
 function defaultLayout(): WidgetLayoutItem[] {
-  return WIDGETS.map((def) => ({ ...def.default, i: def.id }));
+  return WIDGETS.filter((def) => !def.hiddenByDefault).map((def) => ({
+    ...def.default,
+    i: def.id,
+  }));
 }
 
 function WidgetFrame({
   id,
   title,
+  icon: Icon,
   editing,
   onRemove,
   children,
 }: {
   id: string;
   title: string;
+  icon: LucideIcon;
   editing: boolean;
   onRemove?: () => void;
   children: React.ReactNode;
@@ -92,18 +100,21 @@ function WidgetFrame({
   return (
     <div
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm",
+        "flex h-full flex-col overflow-hidden rounded-[22px] border border-border/70 bg-card shadow-[0_1px_2px_rgba(16,24,40,0.04)]",
         editing && "ring-1 ring-primary/30",
       )}
     >
-      <header className="flex h-9 shrink-0 items-center gap-1.5 border-b bg-card px-3">
+      <header className="flex h-14 shrink-0 items-center gap-3 px-5">
         {editing && <GripVertical className="size-3.5 cursor-grab text-muted-foreground" aria-hidden />}
-        <span className="truncate text-xs font-semibold text-muted-foreground">{title}</span>
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
+          <Icon className="size-4" strokeWidth={1.8} aria-hidden />
+        </span>
+        <span className="truncate text-sm font-medium">{title}</span>
         {editing && onRemove && (
           <Button
             variant="ghost"
             size="icon"
-            className="ml-auto size-6 text-muted-foreground hover:text-destructive"
+            className="ml-auto size-7 text-muted-foreground hover:text-destructive"
             onClick={onRemove}
             aria-label={t("widgets.removeAria", { title })}
           >
@@ -111,7 +122,7 @@ function WidgetFrame({
           </Button>
         )}
       </header>
-      <div className="min-h-0 flex-1 p-3" data-widget={id}>
+      <div className="min-h-0 flex-1 px-5 pb-5" data-widget={id}>
         {children}
       </div>
     </div>
@@ -295,6 +306,7 @@ export function DashboardGrid({
                     <WidgetFrame
                       id={item.i}
                       title={t(def.titleKey)}
+                      icon={def.icon}
                       editing={editing}
                       onRemove={editing ? () => removeWidget(item.i) : undefined}
                     >
@@ -316,7 +328,7 @@ export function DashboardGrid({
           const def = widgetDef(item.i)!;
           return (
             <div key={item.i} className="min-h-44">
-              <WidgetFrame id={item.i} title={t(def.titleKey)} editing={false}>
+              <WidgetFrame id={item.i} title={t(def.titleKey)} icon={def.icon} editing={false}>
                 {contentFor(item.i)}
               </WidgetFrame>
             </div>

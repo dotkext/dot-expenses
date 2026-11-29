@@ -41,6 +41,8 @@ export type WidgetDef = {
   component: ComponentType<WidgetProps>;
   /** Default react-grid-layout entry (12 columns). */
   default: { x: number; y: number; w: number; h: number; minW: number; minH: number };
+  /** Not part of the default dashboard; still available from "Add widget". */
+  hiddenByDefault?: boolean;
 };
 
 /** All widgets are registered here — the saved layout only stores ids + geometry. */
@@ -51,7 +53,8 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.income",
     icon: ArrowDownLeft,
     component: IncomeWidget,
-    default: { x: 0, y: 0, w: 3, h: 2, minW: 2, minH: 2 },
+    default: { x: 0, y: 24, w: 4, h: 3, minW: 2, minH: 2 },
+    hiddenByDefault: true,
   },
   {
     id: "expenses",
@@ -59,7 +62,8 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.expenses",
     icon: ArrowUpRight,
     component: ExpensesWidget,
-    default: { x: 3, y: 0, w: 3, h: 2, minW: 2, minH: 2 },
+    default: { x: 4, y: 24, w: 4, h: 3, minW: 2, minH: 2 },
+    hiddenByDefault: true,
   },
   {
     id: "net",
@@ -67,7 +71,7 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.net",
     icon: Scale,
     component: NetWidget,
-    default: { x: 6, y: 0, w: 3, h: 2, minW: 2, minH: 2 },
+    default: { x: 0, y: 0, w: 8, h: 6, minW: 4, minH: 5 },
   },
   {
     id: "savings",
@@ -75,7 +79,7 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.savingsRate",
     icon: PiggyBank,
     component: SavingsRateWidget,
-    default: { x: 9, y: 0, w: 3, h: 2, minW: 2, minH: 2 },
+    default: { x: 8, y: 0, w: 4, h: 6, minW: 3, minH: 5 },
   },
   {
     id: "cashflow",
@@ -83,7 +87,7 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.cashflow",
     icon: BarChart3,
     component: CashFlowWidget,
-    default: { x: 0, y: 2, w: 7, h: 6, minW: 4, minH: 4 },
+    default: { x: 0, y: 6, w: 8, h: 6, minW: 4, minH: 4 },
   },
   {
     id: "categories",
@@ -91,7 +95,8 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.categories",
     icon: PieChart,
     component: CategoriesWidget,
-    default: { x: 7, y: 2, w: 5, h: 6, minW: 3, minH: 4 },
+    default: { x: 0, y: 32, w: 6, h: 6, minW: 3, minH: 4 },
+    hiddenByDefault: true,
   },
   {
     id: "trend",
@@ -99,7 +104,8 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.trend",
     icon: TrendingUp,
     component: TrendWidget,
-    default: { x: 0, y: 8, w: 7, h: 6, minW: 4, minH: 4 },
+    default: { x: 6, y: 32, w: 6, h: 6, minW: 4, minH: 4 },
+    hiddenByDefault: true,
   },
   {
     id: "budgets",
@@ -107,7 +113,7 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.budgets",
     icon: CalendarRange,
     component: BudgetsWidget,
-    default: { x: 7, y: 8, w: 5, h: 6, minW: 3, minH: 4 },
+    default: { x: 8, y: 6, w: 4, h: 6, minW: 3, minH: 4 },
   },
   {
     id: "recent",
@@ -115,7 +121,7 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.recent",
     icon: ListOrdered,
     component: RecentWidget,
-    default: { x: 0, y: 14, w: 7, h: 7, minW: 4, minH: 4 },
+    default: { x: 0, y: 12, w: 8, h: 7, minW: 4, minH: 4 },
   },
   {
     id: "upcoming",
@@ -123,7 +129,7 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.upcoming",
     icon: Repeat,
     component: UpcomingWidget,
-    default: { x: 7, y: 14, w: 5, h: 7, minW: 3, minH: 4 },
+    default: { x: 8, y: 12, w: 4, h: 7, minW: 3, minH: 4 },
   },
   {
     id: "accounts",
@@ -131,7 +137,7 @@ export const WIDGETS: WidgetDef[] = [
     descriptionKey: "widgets.desc.accounts",
     icon: Wallet,
     component: AccountsWidget,
-    default: { x: 0, y: 21, w: 12, h: 4, minW: 4, minH: 3 },
+    default: { x: 0, y: 19, w: 12, h: 4, minW: 4, minH: 3 },
   },
 ];
 

@@ -23,6 +23,7 @@ import { CategoryIcon } from "@/components/features/category-icon";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import type { WidgetProps } from "@/components/widgets/registry";
+import { cn } from "@/lib/utils";
 
 const PALETTE = [
   "var(--chart-1)",
@@ -91,9 +92,9 @@ function StatWidget({
   hintTone?: "income" | "expense";
 }) {
   return (
-    <div className="flex h-full min-w-0 flex-col justify-center gap-1">
+    <div className="flex h-full min-w-0 flex-col justify-center gap-2">
       <span
-        className={`truncate text-2xl font-semibold tabular-nums ${
+        className={`truncate text-4xl font-semibold tracking-[-0.04em] tabular-nums ${
           valueTone === "income" ? "text-income" : valueTone === "expense" ? "text-expense" : ""
         }`}
       >
@@ -110,6 +111,18 @@ function StatWidget({
       >
         {hint}
       </span>
+    </div>
+  );
+}
+
+function Breakdown({ label, value, dot }: { label: string; value: string; dot: string }) {
+  return (
+    <div className="min-w-0">
+      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <span className={cn("size-1.5 rounded-full", dot)} />
+        {label}
+      </p>
+      <p className="mt-1 truncate text-lg font-semibold tabular-nums">{value}</p>
     </div>
   );
 }
@@ -155,30 +168,138 @@ export function ExpensesWidget({ summary }: WidgetProps) {
 }
 
 export function NetWidget({ summary }: WidgetProps) {
-  const { t, fmtMoney } = useI18n();
+  const { t, fmtMoney, fmtDateShort } = useI18n();
   const c = summary.baseCurrency;
   const net = summary.totals.net;
   const tone = net >= 0 ? "income" : "expense";
+  const next = summary.upcoming[0];
+  const prevNet = summary.prevTotals.income - summary.prevTotals.expense;
+  const delta = prevNet ? net - prevNet : null;
+  const budgetTotal = summary.budgets.reduce((sum, b) => sum + b.allowance, 0);
+  const budgetSpent = summary.budgets.reduce((sum, b) => sum + b.spent, 0);
+  const budgetPct = budgetTotal > 0 ? Math.min(100, (budgetSpent / budgetTotal) * 100) : 0;
 
   return (
-    <StatWidget
-      value={fmtMoney(net, c)}
-      hint={net >= 0 ? t("widgets.inTheBlack") : t("widgets.overspending")}
-      valueTone={tone}
-      hintTone={tone}
-    />
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      {next && (
+        <div className="flex items-center gap-3 rounded-2xl bg-muted/55 px-4 py-3">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-card text-muted-foreground">
+            <CalendarClock className="size-4" strokeWidth={1.8} aria-hidden />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+              {t("dashboard.nextScheduled")}
+            </p>
+            <p className="truncate text-sm font-medium">
+              {next.label} <span className="text-expense">· {fmtDateShort(next.date)}</span>
+            </p>
+          </div>
+          <span className="shrink-0 text-sm font-semibold tabular-nums">
+            {fmtMoney(next.amount, next.currency)}
+          </span>
+        </div>
+      )}
+
+      <div className="min-w-0">
+        <p className="text-sm text-muted-foreground">{t("widgets.netThisMonth")}</p>
+        <p
+          className={`mt-1 truncate text-4xl font-semibold tracking-[-0.04em] tabular-nums ${
+            tone === "income" ? "text-income" : "text-expense"
+          }`}
+        >
+          {fmtMoney(net, c)}
+        </p>
+        <p className="mt-1 text-xs tabular-nums text-muted-foreground">
+          {delta != null
+            ? t("widgets.vsLastMonth", { amount: fmtMoney(delta, c, true) })
+            : t("widgets.noDataLastMonth")}
+        </p>
+      </div>
+
+      {budgetTotal > 0 && (
+        <div className="grid gap-2">
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <span className="text-muted-foreground">{t("sidebar.monthlyPlan")}</span>
+            <span className="truncate tabular-nums text-muted-foreground">
+              {t("sidebar.planUsage", {
+                spent: fmtMoney(budgetSpent, c),
+                total: fmtMoney(budgetTotal, c),
+              })}
+            </span>
+          </div>
+          <Progress value={budgetPct} className="h-1.5 bg-muted [&>div]:bg-primary" />
+        </div>
+      )}
+
+      <div className="mt-auto grid grid-cols-3 gap-2 border-t border-border/70 pt-4">
+        <Breakdown label={t("widgets.income")} value={fmtMoney(summary.totals.income, c)} dot="bg-chart-1" />
+        <Breakdown label={t("widgets.expenses")} value={fmtMoney(summary.totals.expense, c)} dot="bg-chart-2" />
+        <Breakdown label={t("widgets.net")} value={fmtMoney(net, c)} dot="bg-chart-3" />
+      </div>
+    </div>
   );
 }
 
 export function SavingsRateWidget({ summary }: WidgetProps) {
-  const { t, fmtPercent } = useI18n();
+  const { t, fmtPercent, fmtDateShort } = useI18n();
   const rate = summary.totals.savingsRate;
+  const next = summary.upcoming[0];
+  const hasTrend = summary.trend.some((d) => d.current > 0 || d.previous > 0);
 
   return (
-    <StatWidget
-      value={rate == null ? "—" : fmtPercent(rate * 100)}
-      hint={t("widgets.ofIncomeKept")}
-    />
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      <div>
+        <p className="text-5xl font-semibold tracking-[-0.05em] tabular-nums">
+          {rate == null ? "—" : fmtPercent(rate * 100)}
+        </p>
+        <p className="mt-2 text-sm text-muted-foreground">{t("widgets.ofIncomeKept")}</p>
+      </div>
+
+      {hasTrend && (
+        <div className="h-20 min-h-0">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={summary.trend} margin={{ top: 2, right: 0, left: 0, bottom: 0 }}>
+              <defs>
+                <linearGradient id="savingsSpark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="var(--chart-2)" stopOpacity={0.25} />
+                  <stop offset="100%" stopColor="var(--chart-2)" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <Area
+                type="monotone"
+                dataKey="current"
+                stroke="var(--chart-2)"
+                fill="url(#savingsSpark)"
+                strokeWidth={2}
+                dot={false}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-3 border-t border-border/70 pt-4">
+        <div>
+          <p className="text-xs text-muted-foreground">{t("widgets.name.accounts")}</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums">{summary.accounts.length}</p>
+        </div>
+        <div>
+          <p className="text-xs text-muted-foreground">{t("widgets.name.upcoming")}</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums">{summary.upcoming.length}</p>
+        </div>
+      </div>
+
+      {next && (
+        <div className="mt-auto rounded-2xl bg-muted/55 px-3 py-2.5">
+          <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+            {t("dashboard.nextScheduled")}
+          </p>
+          <p className="mt-0.5 truncate text-sm font-medium">
+            {next.label} · {fmtDateShort(next.date)}
+          </p>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -225,13 +346,13 @@ export function CashFlowWidget({ summary }: WidgetProps) {
             dataKey="income"
             name={t("widgets.income")}
             fill="var(--chart-1)"
-            radius={[4, 4, 0, 0]}
+            radius={[6, 6, 0, 0]}
           />
           <Bar
             dataKey="expense"
             name={t("widgets.expenses")}
             fill="var(--chart-2)"
-            radius={[4, 4, 0, 0]}
+            radius={[6, 6, 0, 0]}
           />
         </BarChart>
       </ResponsiveContainer>
@@ -400,7 +521,7 @@ export function BudgetsWidget({ summary }: WidgetProps) {
             </div>
             <Progress
               value={Math.min(100, b.progress * 100)}
-              className={over ? "bg-muted [&>div]:bg-expense" : undefined}
+              className={over ? "bg-muted [&>div]:bg-destructive" : "bg-muted [&>div]:bg-primary"}
             />
           </li>
         );

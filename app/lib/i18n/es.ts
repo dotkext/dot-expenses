@@ -70,6 +70,15 @@ export const es = {
   "nav.signOut": "Cerrar sesión",
   "nav.quit": "Salir",
   "nav.quickAdd": "Añadir rápido",
+  "nav.workspace": "Espacio",
+  "nav.workspaceSubtitle": "Finanzas personales",
+  "nav.groupWorkspace": "Espacio de trabajo",
+  "nav.groupMoney": "Dinero",
+
+  "sidebar.monthlyPlan": "Plan mensual",
+  "sidebar.planUsage": "{spent} de {total} gastado",
+  "sidebar.noPlan": "Aún no hay presupuesto mensual.",
+  "sidebar.viewBudgets": "Ver presupuestos",
 
   "auth.dotNetworkApp": "Una app de dotNetwork",
   "auth.welcomeBack": "Hola de nuevo",
@@ -96,6 +105,9 @@ export const es = {
   "splash.loading": "Preparando tu espacio de trabajo",
 
   "dashboard.title": "Panel",
+  "dashboard.greeting": "Hola, {name}",
+  "dashboard.greetingSubtitle": "Así se mueve tu dinero este mes.",
+  "dashboard.nextScheduled": "Próximo programado",
   "dashboard.amountsIn": "Importes en {currency}",
   "dashboard.otherCount": "Otros ({count})",
 
@@ -426,6 +438,7 @@ export const es = {
   "widgets.income": "Ingresos",
   "widgets.expenses": "Gastos",
   "widgets.net": "Neto",
+  "widgets.netThisMonth": "Neto este mes",
   "widgets.savingsRate": "Tasa de ahorro",
   "widgets.vsLastMonth": "{amount} frente al mes pasado",
   "widgets.noDataLastMonth": "Sin datos el mes pasado",

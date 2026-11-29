@@ -78,6 +78,15 @@ export const en = {
   "nav.signOut": "Sign out",
   "nav.quit": "Quit",
   "nav.quickAdd": "Quick add",
+  "nav.workspace": "Workspace",
+  "nav.workspaceSubtitle": "Personal finance",
+  "nav.groupWorkspace": "Workspace",
+  "nav.groupMoney": "Money",
+
+  "sidebar.monthlyPlan": "Monthly plan",
+  "sidebar.planUsage": "{spent} of {total} spent",
+  "sidebar.noPlan": "No monthly budget yet.",
+  "sidebar.viewBudgets": "View budgets",
 
   /* ---------------------------------------------------------------- */
   /* Authentication                                                    */
@@ -110,6 +119,9 @@ export const en = {
   /* Dashboard                                                         */
   /* ---------------------------------------------------------------- */
   "dashboard.title": "Dashboard",
+  "dashboard.greeting": "Hello, {name}",
+  "dashboard.greetingSubtitle": "Here's how your money is moving this month.",
+  "dashboard.nextScheduled": "Next scheduled",
   "dashboard.amountsIn": "Amounts in {currency}",
   "dashboard.otherCount": "Other ({count})",
 
@@ -464,6 +476,7 @@ export const en = {
   "widgets.income": "Income",
   "widgets.expenses": "Expenses",
   "widgets.net": "Net",
+  "widgets.netThisMonth": "Net this month",
   "widgets.savingsRate": "Savings rate",
   "widgets.vsLastMonth": "{amount} vs last month",
   "widgets.noDataLastMonth": "No data last month",
