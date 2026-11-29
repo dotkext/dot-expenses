@@ -166,11 +166,11 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
       <div className="flex min-h-0 flex-1">
         <aside className="flex w-[300px] shrink-0 flex-col border-r border-border/70 bg-card">
           <div className="flex items-center gap-3 border-b border-border/60 px-4 py-5">
-            <div className="grid size-12 shrink-0 place-items-center rounded-full bg-foreground text-background">
+            <div className="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background">
               <Banknote className="size-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[22px] font-semibold tracking-tight">
+              <p className="truncate text-xl font-semibold tracking-tight">
                 dot<span className="text-muted-foreground">Expenses</span>
               </p>
               <p className="truncate text-xs text-muted-foreground">
@@ -194,13 +194,13 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
                       type="button"
                       onClick={() => setPage(item.id)}
                       className={cn(
-                        "flex h-[54px] items-center gap-3 rounded-xl px-3 text-left text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
-                        active && "bg-accent text-foreground",
+                        "flex h-12 items-center gap-3 rounded-xl px-3 text-left text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                        active && "bg-accent font-medium text-foreground",
                       )}
                     >
                       <Icon
                         className={cn(
-                          "size-5 shrink-0",
+                          "size-[18px] shrink-0",
                           active ? "text-foreground" : "text-muted-foreground/80",
                         )}
                         strokeWidth={1.8}
@@ -218,9 +218,9 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
               <button
                 type="button"
                 onClick={() => setSettingsOpen(true)}
-                className="flex h-[54px] w-full items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
+                className="flex h-12 w-full items-center gap-3 rounded-xl px-3 text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
               >
-                <Settings className="size-5 shrink-0" strokeWidth={1.8} />
+                <Settings className="size-[18px] shrink-0" strokeWidth={1.8} />
                 <span>{t("nav.settings")}</span>
               </button>
             </div>
