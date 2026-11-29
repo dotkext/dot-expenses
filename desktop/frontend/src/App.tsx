@@ -279,7 +279,15 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
             <div className="flex min-w-0 items-center gap-2 rounded-full border border-border/70 bg-card px-3.5 py-1.5 text-sm shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:px-4 sm:py-2">
               <span className="hidden text-muted-foreground sm:inline">{t("nav.workspace")}</span>
               <ChevronRight className="hidden size-3.5 text-muted-foreground/60 sm:inline" />
-              <span className="truncate font-medium">{currentLabel}</span>
+              <motion.span
+                key={currentLabel}
+                initial={reduceMotion ? false : { opacity: 0, y: 2 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                className="truncate font-medium"
+              >
+                {currentLabel}
+              </motion.span>
             </div>
 
             <div className="ml-auto flex items-center gap-1.5">
