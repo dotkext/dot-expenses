@@ -1,7 +1,6 @@
 import { Minus, Square, X } from "lucide-react";
 import { Window } from "@wailsio/runtime";
 
-import { Logo } from "@/components/features/logo";
 import { cn } from "@/lib/utils";
 
 function control(action: () => Promise<void>) {
@@ -11,11 +10,9 @@ function control(action: () => Promise<void>) {
 export function TitleBar() {
   return (
     <div
-      className="desktop-drag flex h-11 shrink-0 items-center gap-2 border-b bg-card/80 px-3 select-none"
+      className="desktop-drag flex h-11 shrink-0 items-center border-b border-border/60 bg-background px-3 select-none"
       onDoubleClick={() => control(() => Window.ToggleMaximise())}
     >
-      <Logo className="text-sm" />
-
       <div className="desktop-no-drag ml-auto flex items-center">
         <button
           type="button"

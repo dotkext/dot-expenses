@@ -3,6 +3,7 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { MonthNav } from "@/components/features/month-nav";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -75,28 +76,26 @@ export function TransactionsPage({
   }
 
   return (
-    <div className="grid gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("tx.title")}</h1>
-          <p className="text-sm text-muted-foreground">
-            {items.length} {t("nav.transactions").toLowerCase()}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <MonthNav month={month} onChange={setMonth} />
-          <Button
-            size="sm"
-            className="gap-2"
-            onClick={() => {
-              setEditing(null);
-              setDialogOpen(true);
-            }}
-          >
-            <Plus className="size-4" /> {t("nav.add")}
-          </Button>
-        </div>
-      </header>
+    <div className="grid gap-6 pt-2">
+      <PageHeader
+        title={t("tx.title")}
+        description={`${items.length} ${t("nav.transactions").toLowerCase()}`}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <MonthNav month={month} onChange={setMonth} />
+            <Button
+              size="sm"
+              className="gap-2"
+              onClick={() => {
+                setEditing(null);
+                setDialogOpen(true);
+              }}
+            >
+              <Plus className="size-4" /> {t("nav.add")}
+            </Button>
+          </div>
+        }
+      />
 
       <div className="flex flex-wrap items-center gap-2">
         <Input

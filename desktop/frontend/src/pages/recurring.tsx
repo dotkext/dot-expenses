@@ -3,6 +3,7 @@ import { Pencil, Plus, RefreshCw, Trash2, Zap } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { CurrencySelect } from "@/components/features/currency-select";
 import { DatePicker } from "@/components/features/date-picker";
 import { Button } from "@/components/ui/button";
@@ -114,28 +115,28 @@ export function RecurringPage({
   }
 
   return (
-    <div className="grid gap-4">
-      <header className="flex items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("recurring.title")}</h1>
-          <p className="text-sm text-muted-foreground">
-            {t("recurring.activeCount", { count: rules.filter((rule) => rule.active).length })}
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            className="gap-2"
-            onClick={() => action(() => backend.RecalculateAllRecurring(), t("recurring.recalculatedAll"))}
-          >
-            <RefreshCw className="size-4" /> {t("recurring.recalculateAll")}
-          </Button>
-          <Button size="sm" className="gap-2" onClick={() => edit(null)}>
-            <Plus className="size-4" /> {t("recurring.new")}
-          </Button>
-        </div>
-      </header>
+    <div className="grid gap-6 pt-2">
+      <PageHeader
+        title={t("recurring.title")}
+        description={t("recurring.activeCount", {
+          count: rules.filter((rule) => rule.active).length,
+        })}
+        actions={
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-2"
+              onClick={() => action(() => backend.RecalculateAllRecurring(), t("recurring.recalculatedAll"))}
+            >
+              <RefreshCw className="size-4" /> {t("recurring.recalculateAll")}
+            </Button>
+            <Button size="sm" className="gap-2" onClick={() => edit(null)}>
+              <Plus className="size-4" /> {t("recurring.new")}
+            </Button>
+          </div>
+        }
+      />
 
       <div className="overflow-hidden rounded-xl border bg-card">
         <ul className="divide-y">

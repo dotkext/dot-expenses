@@ -3,6 +3,7 @@ import { Pencil, Plus, Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { accountTypeKey } from "@/components/features/account-icon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -93,16 +94,16 @@ export function AccountsPage({
   }
 
   return (
-    <div className="grid gap-4">
-      <header className="flex items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("accounts.title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("accounts.subtitle", { total: "" })}</p>
-        </div>
-        <Button size="sm" className="gap-2" onClick={() => edit(null)}>
-          <Plus className="size-4" /> {t("accounts.new")}
-        </Button>
-      </header>
+    <div className="grid gap-6 pt-2">
+      <PageHeader
+        title={t("accounts.title")}
+        description={t("accounts.subtitle", { total: "" })}
+        actions={
+          <Button size="sm" className="gap-2" onClick={() => edit(null)}>
+            <Plus className="size-4" /> {t("accounts.new")}
+          </Button>
+        }
+      />
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {accounts.map((account) => (

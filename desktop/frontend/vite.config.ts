@@ -12,6 +12,9 @@ export default defineConfig({
     alias: {
       "@": path.resolve(root, "../../app"),
     },
+    // The desktop imports UI pieces from the web app. Force a single React
+    // runtime so hooks (lucide context, radix) see the host renderer.
+    dedupe: ["react", "react-dom", "react/jsx-runtime", "react-dom/client"],
   },
   server: {
     host: "127.0.0.1",
