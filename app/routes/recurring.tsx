@@ -6,6 +6,7 @@ import { CalendarClock, MoreHorizontal, Pause, Pencil, Play, Plus, RefreshCw, Tr
 import { toast } from "sonner";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { apiDelete, apiPatch, apiPost, ApiError } from "@/lib/api";
 
 import {
@@ -174,29 +175,30 @@ export default function RecurringPage({ loaderData }: Route.ComponentProps) {
   const activeCount = rules.filter((r) => r.active).length;
 
   return (
-    <div className="mx-auto grid max-w-[1200px] gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("recurring.title")}</h1>
-          <p className="text-sm text-muted-foreground">
+    <div className="mx-auto grid max-w-[1400px] gap-6 pt-2">
+      <PageHeader
+        title={t("recurring.title")}
+        description={
+          <>
             {t("recurring.activeCount", { count: activeCount })} ·{" "}
             {upcoming.length === 1
               ? t("recurring.occurrencesOne", { count: upcoming.length })
               : t("recurring.occurrencesMany", { count: upcoming.length })}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            size="sm"
-            className="gap-2"
-            onClick={() => {
-              setForm(emptyRecurringForm(baseCurrency));
-              setCreating(true);
-            }}
-          >
-            <Plus className="size-4" aria-hidden />
-            {t("recurring.new")}
-          </Button>
+          </>
+        }
+        actions={
+          <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              className="gap-2"
+              onClick={() => {
+                setForm(emptyRecurringForm(baseCurrency));
+                setCreating(true);
+              }}
+            >
+              <Plus className="size-4" aria-hidden />
+              {t("recurring.new")}
+            </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
@@ -216,8 +218,9 @@ export default function RecurringPage({ loaderData }: Route.ComponentProps) {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
-      </header>
+          </div>
+        }
+      />
 
       {/* Summary cards */}
       <div className="grid gap-3 sm:grid-cols-3">

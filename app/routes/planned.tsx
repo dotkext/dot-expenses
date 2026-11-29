@@ -6,6 +6,7 @@ import { CalendarClock, Check, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { AccountSelect } from "@/components/features/account-select";
 import { CategorySelect } from "@/components/features/category-select";
 import { CategoryIcon } from "@/components/features/category-icon";
@@ -178,24 +179,24 @@ export default function PlannedPage({ loaderData }: Route.ComponentProps) {
   const installmentPreview = Number(form.amount.replace(",", ".")) / Math.max(1, Number(form.installments) || 1);
 
   return (
-    <div className="mx-auto grid max-w-[1100px] gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("planned.title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("planned.subtitle")}</p>
-        </div>
-        <Button
-          size="sm"
-          className="gap-2"
-          onClick={() => {
-            setForm(emptyForm());
-            setEditing("new");
-          }}
-        >
-          <Plus className="size-4" aria-hidden />
-          {t("planned.add")}
-        </Button>
-      </header>
+    <div className="mx-auto grid max-w-[1400px] gap-6 pt-2">
+      <PageHeader
+        title={t("planned.title")}
+        description={t("planned.subtitle")}
+        actions={
+          <Button
+            size="sm"
+            className="gap-2"
+            onClick={() => {
+              setForm(emptyForm());
+              setEditing("new");
+            }}
+          >
+            <Plus className="size-4" aria-hidden />
+            {t("planned.add")}
+          </Button>
+        }
+      />
 
       <div className="grid gap-3 sm:grid-cols-3">
         <Card>

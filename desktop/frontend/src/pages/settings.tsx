@@ -12,6 +12,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { CurrencySelect } from "@/components/features/currency-select";
 import { LanguageSelect } from "@/components/features/language-select";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -51,11 +52,14 @@ export function SettingsDialog({
   onOpenChange: (open: boolean) => void;
   onChanged: () => void;
 }) {
-  const { t, fmtDateTime } = useI18n();
+  const { t, fmtDateTime, currencyName, locale } = useI18n();
   const [section, setSection] = useState<Section>("profile");
   const [profile, setProfile] = useState(boot.profile);
   const [categories, setCategories] = useState<Category[]>(boot.categories);
   const [rates, setRates] = useState<RateInfo>(boot.rates);
+  const formatRate = (value: number) =>
+    new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format(value);
+  const conversionRates = rates.rates ?? [];
   const [categoryEditing, setCategoryEditing] = useState<Category | "new" | null>(null);
   const [categoryForm, setCategoryForm] = useState<CategoryInput>({
     name: "",
@@ -338,6 +342,47 @@ export function SettingsDialog({
                 </div>
 
                 <div className="grid gap-3">
+                  <div>
+                    <p className="text-sm font-semibold">{t("settings.rates.listTitle")}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {t("settings.rates.listDescription", { currency: profile.currency })}
+                    </p>
+                  </div>
+                  {conversionRates.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                      {t("settings.rates.noRates")}
+                    </p>
+                  ) : (
+                    <ul className="grid max-h-[280px] gap-2 overflow-y-auto pr-1">
+                      {conversionRates.map((item) => {
+                        const manual = rates.overrides.some(
+                          (override) => override.currency === item.currency,
+                        );
+                        return (
+                          <li
+                            key={item.currency}
+                            className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm"
+                          >
+                            <span className="font-mono font-medium">{item.currency}</span>
+                            <span className="hidden truncate text-xs text-muted-foreground sm:inline">
+                              {currencyName(item.currency)}
+                            </span>
+                            {manual && (
+                              <Badge variant="outline" className="px-1.5 py-0 text-[10px]">
+                                {t("settings.rates.manual")}
+                              </Badge>
+                            )}
+                            <span className="ml-auto shrink-0 tabular-nums">
+                              1 {item.currency} = {formatRate(item.rate)} {profile.currency}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+
+                <div className="grid gap-3">
                   <p className="text-sm font-semibold">{t("settings.rates.overridesTitle")}</p>
                   <p className="text-xs text-muted-foreground">
                     {t("settings.rates.overridesDescription", { currency: profile.currency })}
@@ -378,7 +423,7 @@ export function SettingsDialog({
                         className="flex items-center gap-2 rounded border px-2 py-1 text-sm"
                       >
                         <span className="font-mono">{item.currency}</span>
-                        <span className="flex-1 tabular-nums">{item.rate}</span>
+                        <span className="flex-1 tabular-nums">{formatRate(item.rate)}</span>
                         <Button
                           variant="ghost"
                           size="icon"

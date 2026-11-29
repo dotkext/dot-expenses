@@ -159,6 +159,7 @@ export interface RateInfo {
     "fetchedAt": string;
     "available": boolean;
     "overrides": RateOverrideInfo[] | null;
+    "rates": RateOverrideInfo[] | null;
 }
 
 export interface RateOverrideInfo {

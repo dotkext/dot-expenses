@@ -6,6 +6,7 @@ import { MoreHorizontal, Pencil, Plus, Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { AccountIcon, accountTypeKey } from "@/components/features/account-icon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -132,24 +133,22 @@ export default function AccountsPage({ loaderData }: Route.ComponentProps) {
   const total = accounts.reduce((sum, a) => sum + a.balance, 0);
 
   return (
-    <div className="mx-auto grid max-w-[1000px] gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("accounts.title")}</h1>
-          <p className="text-sm text-muted-foreground">
-            {t("accounts.subtitle", { total: fmtMoney(total, baseCurrency) })}
-          </p>
-        </div>
-        <Button
-          size="sm"
-          onClick={() => {
-            setForm(emptyForm());
-            setCreating(true);
-          }}
-        >
-          {t("accounts.new")}
-        </Button>
-      </header>
+    <div className="mx-auto grid max-w-[1400px] gap-6 pt-2">
+      <PageHeader
+        title={t("accounts.title")}
+        description={t("accounts.subtitle", { total: fmtMoney(total, baseCurrency) })}
+        actions={
+          <Button
+            size="sm"
+            onClick={() => {
+              setForm(emptyForm());
+              setCreating(true);
+            }}
+          >
+            {t("accounts.new")}
+          </Button>
+        }
+      />
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {accounts.length === 0 && (

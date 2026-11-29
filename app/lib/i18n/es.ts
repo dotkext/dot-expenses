@@ -70,6 +70,15 @@ export const es = {
   "nav.signOut": "Cerrar sesión",
   "nav.quit": "Salir",
   "nav.quickAdd": "Añadir rápido",
+  "nav.workspace": "Espacio",
+  "nav.workspaceSubtitle": "Finanzas personales",
+  "nav.groupWorkspace": "Espacio de trabajo",
+  "nav.groupMoney": "Dinero",
+
+  "sidebar.monthlyPlan": "Plan mensual",
+  "sidebar.planUsage": "{spent} de {total} gastado",
+  "sidebar.noPlan": "Aún no hay presupuesto mensual.",
+  "sidebar.viewBudgets": "Ver presupuestos",
 
   "auth.dotNetworkApp": "Una app de dotNetwork",
   "auth.welcomeBack": "Hola de nuevo",
@@ -96,6 +105,9 @@ export const es = {
   "splash.loading": "Preparando tu espacio de trabajo",
 
   "dashboard.title": "Panel",
+  "dashboard.greeting": "Hola, {name}",
+  "dashboard.greetingSubtitle": "Así se mueve tu dinero este mes.",
+  "dashboard.nextScheduled": "Próximo programado",
   "dashboard.amountsIn": "Importes en {currency}",
   "dashboard.otherCount": "Otros ({count})",
 
@@ -340,7 +352,7 @@ export const es = {
   "settings.google.title": "Cuenta de Google",
   "settings.google.enabled": "Vincula Google para iniciar sesión con un clic.",
   "settings.google.disabled":
-    "No está configurado en este servidor (define GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET).",
+    "No está configurado en este servidor. Pide a tu administrador que lo configure.",
   "settings.google.linked": "Vinculada",
   "settings.google.unlink": "Desvincular",
   "settings.google.setPasswordFirst": "Establece primero una contraseña",
@@ -372,6 +384,10 @@ export const es = {
   "settings.rates.overridesTitle": "Tasas manuales",
   "settings.rates.overridesDescription":
     "1 unidad de la moneda = X {currency}. Tienen prioridad sobre los tipos automáticos; útiles para monedas que el BCE no cubre.",
+  "settings.rates.listTitle": "Tasas de conversión",
+  "settings.rates.listDescription": "1 unidad de cada moneda convertida a {currency}.",
+  "settings.rates.noRates": "No hay tasas de conversión disponibles.",
+  "settings.rates.manual": "Manual",
   "settings.rates.none": "No hay tasas manuales.",
   "settings.rates.removeAria": "Quitar la tasa de {currency}",
   "settings.rates.rateLabel": "1 X = ? {currency}",
@@ -426,6 +442,7 @@ export const es = {
   "widgets.income": "Ingresos",
   "widgets.expenses": "Gastos",
   "widgets.net": "Neto",
+  "widgets.netThisMonth": "Neto este mes",
   "widgets.savingsRate": "Tasa de ahorro",
   "widgets.vsLastMonth": "{amount} frente al mes pasado",
   "widgets.noDataLastMonth": "Sin datos el mes pasado",

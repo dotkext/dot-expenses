@@ -23,6 +23,7 @@ import { CurrencySelect } from "@/components/features/currency-select";
 import { LanguageSelect } from "@/components/features/language-select";
 import { ThemeToggle } from "@/components/features/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -674,10 +675,12 @@ function CategoriesTab() {
 /* ------------------------------------------------------------------ */
 
 function RatesTab({ baseCurrency }: { baseCurrency: string }) {
-  const { t, fmtDateTime, currencyName } = useI18n();
+  const { t, fmtDateTime, currencyName, locale } = useI18n();
   const queryClient = useQueryClient();
   const revalidator = useRevalidator();
   const [form, setForm] = useState({ currency: "USD", rate: "" });
+  const formatRate = (value: number) =>
+    new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format(value);
 
   const ratesQuery = useQuery({
     queryKey: qk.rates,
@@ -724,6 +727,8 @@ function RatesTab({ baseCurrency }: { baseCurrency: string }) {
     );
   }
 
+  const conversionRates = ratesQuery.data.rates ?? [];
+
   return (
     <div className="grid gap-4">
       <Card>
@@ -761,6 +766,45 @@ function RatesTab({ baseCurrency }: { baseCurrency: string }) {
 
       <Card>
         <CardHeader>
+          <CardTitle>{t("settings.rates.listTitle")}</CardTitle>
+          <CardDescription>
+            {t("settings.rates.listDescription", { currency: baseCurrency })}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {conversionRates.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("settings.rates.noRates")}</p>
+          ) : (
+            <ul className="grid max-h-[280px] gap-2 overflow-y-auto pr-1">
+              {conversionRates.map((r) => {
+                const manual = ratesQuery.data.overrides.some((o) => o.currency === r.currency);
+                return (
+                  <li
+                    key={r.currency}
+                    className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm"
+                  >
+                    <span className="font-mono font-medium">{r.currency}</span>
+                    <span className="hidden truncate text-xs text-muted-foreground sm:inline">
+                      {currencyName(r.currency)}
+                    </span>
+                    {manual && (
+                      <Badge variant="outline" className="px-1.5 py-0 text-[10px]">
+                        {t("settings.rates.manual")}
+                      </Badge>
+                    )}
+                    <span className="ml-auto shrink-0 tabular-nums">
+                      1 {r.currency} = {formatRate(r.rate)} {baseCurrency}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>{t("settings.rates.overridesTitle")}</CardTitle>
           <CardDescription>
             {t("settings.rates.overridesDescription", { currency: baseCurrency })}
@@ -776,7 +820,7 @@ function RatesTab({ baseCurrency }: { baseCurrency: string }) {
                 <span className="font-medium">{o.currency}</span>
                 <span className="text-muted-foreground">{currencyName(o.currency)}</span>
                 <span className="ml-auto tabular-nums">
-                  1 {o.currency} = {o.rate} {baseCurrency}
+                  1 {o.currency} = {formatRate(o.rate)} {baseCurrency}
                 </span>
                 <Button
                   variant="ghost"

@@ -78,6 +78,15 @@ export const en = {
   "nav.signOut": "Sign out",
   "nav.quit": "Quit",
   "nav.quickAdd": "Quick add",
+  "nav.workspace": "Workspace",
+  "nav.workspaceSubtitle": "Personal finance",
+  "nav.groupWorkspace": "Workspace",
+  "nav.groupMoney": "Money",
+
+  "sidebar.monthlyPlan": "Monthly plan",
+  "sidebar.planUsage": "{spent} of {total} spent",
+  "sidebar.noPlan": "No monthly budget yet.",
+  "sidebar.viewBudgets": "View budgets",
 
   /* ---------------------------------------------------------------- */
   /* Authentication                                                    */
@@ -110,6 +119,9 @@ export const en = {
   /* Dashboard                                                         */
   /* ---------------------------------------------------------------- */
   "dashboard.title": "Dashboard",
+  "dashboard.greeting": "Hello, {name}",
+  "dashboard.greetingSubtitle": "Here's how your money is moving this month.",
+  "dashboard.nextScheduled": "Next scheduled",
   "dashboard.amountsIn": "Amounts in {currency}",
   "dashboard.otherCount": "Other ({count})",
 
@@ -375,7 +387,7 @@ export const en = {
   "settings.google.title": "Google account",
   "settings.google.enabled": "Link Google for one-click sign-in.",
   "settings.google.disabled":
-    "Not configured on this server (set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET).",
+    "Not configured on this server. Ask your administrator to configure it.",
   "settings.google.linked": "Linked",
   "settings.google.unlink": "Unlink",
   "settings.google.setPasswordFirst": "Set a password first",
@@ -407,6 +419,10 @@ export const en = {
   "settings.rates.overridesTitle": "Manual overrides",
   "settings.rates.overridesDescription":
     "1 unit of the currency = X {currency}. Takes priority over automatic rates — useful for currencies the ECB doesn't cover.",
+  "settings.rates.listTitle": "Conversion rates",
+  "settings.rates.listDescription": "1 unit of each currency converted to {currency}.",
+  "settings.rates.noRates": "No conversion rates available.",
+  "settings.rates.manual": "Manual",
   "settings.rates.none": "No overrides set.",
   "settings.rates.removeAria": "Remove {currency} override",
   "settings.rates.rateLabel": "1 X = ? {currency}",
@@ -464,6 +480,7 @@ export const en = {
   "widgets.income": "Income",
   "widgets.expenses": "Expenses",
   "widgets.net": "Net",
+  "widgets.netThisMonth": "Net this month",
   "widgets.savingsRate": "Savings rate",
   "widgets.vsLastMonth": "{amount} vs last month",
   "widgets.noDataLastMonth": "No data last month",

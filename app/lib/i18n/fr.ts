@@ -77,6 +77,15 @@ export const fr = {
   "nav.signOut": "Se déconnecter",
   "nav.quit": "Quitter",
   "nav.quickAdd": "Ajout rapide",
+  "nav.workspace": "Espace",
+  "nav.workspaceSubtitle": "Finances personnelles",
+  "nav.groupWorkspace": "Espace de travail",
+  "nav.groupMoney": "Argent",
+
+  "sidebar.monthlyPlan": "Plan mensuel",
+  "sidebar.planUsage": "{spent} sur {total} dépensés",
+  "sidebar.noPlan": "Pas encore de budget mensuel.",
+  "sidebar.viewBudgets": "Voir les budgets",
 
   /* ---------------------------------------------------------------- */
   /* Authentication                                                    */
@@ -109,6 +118,9 @@ export const fr = {
   /* Dashboard                                                         */
   /* ---------------------------------------------------------------- */
   "dashboard.title": "Tableau de bord",
+  "dashboard.greeting": "Bonjour, {name}",
+  "dashboard.greetingSubtitle": "Voici comment votre argent évolue ce mois-ci.",
+  "dashboard.nextScheduled": "Prochain prévu",
   "dashboard.amountsIn": "Montants en {currency}",
   "dashboard.otherCount": "Autres ({count})",
 
@@ -380,7 +392,7 @@ export const fr = {
   "settings.google.title": "Compte Google",
   "settings.google.enabled": "Liez Google pour une connexion en un clic.",
   "settings.google.disabled":
-    "Non configuré sur ce serveur (définissez GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET).",
+    "Non configuré sur ce serveur. Demandez à votre administrateur de le configurer.",
   "settings.google.linked": "Lié",
   "settings.google.unlink": "Dissocier",
   "settings.google.setPasswordFirst": "Définissez d’abord un mot de passe",
@@ -412,6 +424,10 @@ export const fr = {
   "settings.rates.overridesTitle": "Surcharges manuelles",
   "settings.rates.overridesDescription":
     "1 unité de la devise = X {currency}. Prioritaire sur les taux automatiques — utile pour les devises non couvertes par la BCE.",
+  "settings.rates.listTitle": "Taux de conversion",
+  "settings.rates.listDescription": "1 unité de chaque devise convertie en {currency}.",
+  "settings.rates.noRates": "Aucun taux de conversion disponible.",
+  "settings.rates.manual": "Manuel",
   "settings.rates.none": "Aucune surcharge définie.",
   "settings.rates.removeAria": "Supprimer la surcharge pour {currency}",
   "settings.rates.rateLabel": "1 X = ? {currency}",
@@ -469,6 +485,7 @@ export const fr = {
   "widgets.income": "Revenus",
   "widgets.expenses": "Dépenses",
   "widgets.net": "Net",
+  "widgets.netThisMonth": "Net ce mois-ci",
   "widgets.savingsRate": "Taux d’épargne",
   "widgets.vsLastMonth": "{amount} par rapport au mois dernier",
   "widgets.noDataLastMonth": "Aucune donnée le mois dernier",

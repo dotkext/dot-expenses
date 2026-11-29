@@ -253,6 +253,7 @@ export type RateInfo = {
   fetchedAt: string;
   available: boolean;
   overrides: RateOverrideInfo[];
+  rates: RateOverrideInfo[];
 };
 
 export type Bootstrap = {

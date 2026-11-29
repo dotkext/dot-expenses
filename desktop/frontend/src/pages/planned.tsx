@@ -3,6 +3,7 @@ import { Check, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { DatePicker } from "@/components/features/date-picker";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -108,16 +109,16 @@ export function PlannedPage({
   );
 
   return (
-    <div className="grid gap-4">
-      <header className="flex items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("planned.title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("planned.subtitle")}</p>
-        </div>
-        <Button size="sm" className="gap-2" onClick={() => edit(null)}>
-          <Plus className="size-4" /> {t("planned.add")}
-        </Button>
-      </header>
+    <div className="grid gap-6 pt-2">
+      <PageHeader
+        title={t("planned.title")}
+        description={t("planned.subtitle")}
+        actions={
+          <Button size="sm" className="gap-2" onClick={() => edit(null)}>
+            <Plus className="size-4" /> {t("planned.add")}
+          </Button>
+        }
+      />
 
       {items.length === 0 && (
         <div className="rounded-xl border bg-card py-12 text-center">

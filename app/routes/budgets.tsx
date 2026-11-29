@@ -6,6 +6,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { CategoryIcon } from "@/components/features/category-icon";
 import { MonthNav } from "@/components/features/month-nav";
 import { Badge } from "@/components/ui/badge";
@@ -130,17 +131,17 @@ export default function BudgetsPage({ loaderData }: Route.ComponentProps) {
   }
 
   return (
-    <div className="mx-auto grid max-w-[900px] gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("budgets.title")}</h1>
-          <p className="text-sm text-muted-foreground">
+    <div className="mx-auto grid max-w-[1400px] gap-6 pt-2">
+      <PageHeader
+        title={t("budgets.title")}
+        description={
+          <>
             {t("budgets.subtitle")}
             {loaderData.progress.some((p) => p.rollover) ? ` · ${t("budgets.rolloverNote")}` : ""}
-          </p>
-        </div>
-        <MonthNav month={month} onChange={onMonthChange} future />
-      </header>
+          </>
+        }
+        actions={<MonthNav month={month} onChange={onMonthChange} future />}
+      />
 
       {/* Summary */}
       <div className="grid gap-3 sm:grid-cols-3">

@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/components/i18n-provider";
+import { PageHeader } from "@/components/features/page-header";
 import { MonthNav } from "@/components/features/month-nav";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Progress } from "@/components/ui/progress";
+import { ProgressBar } from "../components/progress-bar";
 import { backend } from "../backend";
 import type { Bootstrap } from "../types";
 import { currentMonth } from "@/lib/dates";
@@ -62,19 +63,19 @@ export function BudgetsPage({
   const totalSpent = Object.values(spent).reduce((sum, value) => sum + value, 0);
 
   return (
-    <div className="grid gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("budgets.title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("budgets.subtitle")}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <MonthNav month={month} onChange={setMonth} future />
-          <Button size="sm" onClick={save} disabled={saving}>
-            {saving ? t("common.saving") : t("budgets.save")}
-          </Button>
-        </div>
-      </header>
+    <div className="grid gap-6 pt-2">
+      <PageHeader
+        title={t("budgets.title")}
+        description={t("budgets.subtitle")}
+        actions={
+          <div className="flex items-center gap-2">
+            <MonthNav month={month} onChange={setMonth} future />
+            <Button size="sm" onClick={save} disabled={saving}>
+              {saving ? t("common.saving") : t("budgets.save")}
+            </Button>
+          </div>
+        }
+      />
 
       <div className="grid gap-3 sm:grid-cols-3">
         <Card>
@@ -132,7 +133,7 @@ export function BudgetsPage({
                 </div>
                 {budget > 0 && (
                   <>
-                    <Progress value={progress} />
+                    <ProgressBar value={progress} />
                     <div className="flex justify-between text-xs text-muted-foreground">
                       <span>
                         {fmtMoney(used, boot.profile.currency)} /{" "}

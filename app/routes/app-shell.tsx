@@ -1,249 +1,303 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink, Outlet, useNavigate, useSearchParams } from "react-router";
+import { Link, NavLink, useLocation, useNavigate, useOutlet, useSearchParams } from "react-router";
+import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import type { Route } from "./+types/app-shell";
 
+import { AppTopBar } from "@/components/features/app-top-bar";
 import { CommandMenu } from "@/components/features/command-menu";
 import { QuickAddDialog, setBaseCurrencyHint } from "@/components/features/quick-add";
 import { SettingsDialog } from "@/components/features/settings-dialog";
-import { ThemeToggle } from "@/components/features/theme-toggle";
 import { useI18n } from "@/components/i18n-provider";
-import { Logo } from "@/components/features/logo";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Progress } from "@/components/ui/progress";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { apiPost } from "@/lib/api";
+import { currentMonth } from "@/lib/dates";
+import { getUserDTO, requireAuth } from "@/server/auth.service";
+import { getBudgetTotals } from "@/server/budgets.service";
+import type { UserDTO } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import { useUiStore } from "@/stores/ui";
 import {
+  Banknote,
   CalendarRange,
-  ChevronLeft,
-  ChevronRight,
   LayoutDashboard,
   ListOrdered,
   ListTodo,
-  LogOut,
-  Menu,
-  MoreHorizontal,
-  Plus,
+  PanelLeftClose,
   Repeat,
-  Search,
   Settings,
   Wallet,
+  type LucideIcon,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { getUserDTO, requireAuth } from "@/server/auth.service";
-import type { UserDTO } from "@/lib/types";
-import { useUiStore } from "@/stores/ui";
+import type { TranslationKey } from "@/lib/i18n/core";
 
 const SIDEBAR_KEY = "dot-sidebar-collapsed";
 
-const NAV_ITEMS = [
-  { to: "/", labelKey: "nav.dashboard", icon: LayoutDashboard, end: true },
-  { to: "/transactions", labelKey: "nav.transactions", icon: ListOrdered },
-  { to: "/planned", labelKey: "nav.planned", icon: ListTodo },
-  { to: "/recurring", labelKey: "nav.recurring", icon: Repeat },
-  { to: "/budgets", labelKey: "nav.budgets", icon: CalendarRange },
-  { to: "/accounts", labelKey: "nav.accounts", icon: Wallet },
-] as const;
+type NavItem = {
+  to: string;
+  labelKey: TranslationKey;
+  icon: LucideIcon;
+  end?: boolean;
+};
+
+type NavGroup = {
+  labelKey: TranslationKey;
+  items: NavItem[];
+};
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    labelKey: "nav.groupWorkspace",
+    items: [
+      { to: "/", labelKey: "nav.dashboard", icon: LayoutDashboard, end: true },
+      { to: "/transactions", labelKey: "nav.transactions", icon: ListOrdered },
+      { to: "/planned", labelKey: "nav.planned", icon: ListTodo },
+      { to: "/recurring", labelKey: "nav.recurring", icon: Repeat },
+    ],
+  },
+  {
+    labelKey: "nav.groupMoney",
+    items: [
+      { to: "/budgets", labelKey: "nav.budgets", icon: CalendarRange },
+      { to: "/accounts", labelKey: "nav.accounts", icon: Wallet },
+    ],
+  },
+];
+
+const NAV_ITEMS = NAV_GROUPS.flatMap((group) => group.items);
 
 export async function loader({ request }: Route.LoaderArgs) {
   const user = await requireAuth(request);
-  return { user: await getUserDTO(user) };
+  const [userDTO, budgetTotals] = await Promise.all([
+    getUserDTO(user),
+    getBudgetTotals(user.id, currentMonth()),
+  ]);
+  return { user: userDTO, budgetTotals };
 }
 
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
-
-function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
+function SidebarBrand({ collapsed, onExpand }: { collapsed: boolean; onExpand: () => void }) {
   const { t } = useI18n();
-  return (
-    <nav className="grid gap-1" aria-label={t("nav.main")}>
-      {NAV_ITEMS.map((item) => {
-        const { to, labelKey, icon: Icon } = item;
-        const end = "end" in item ? item.end : undefined;
-        const label = t(labelKey);
-        return (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            onClick={onNavigate}
-            className={({ isActive }) =>
-              cn(
-                "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
-                isActive && "bg-accent text-accent-foreground",
-                collapsed && "justify-center px-2",
-              )
-            }
-            title={collapsed ? label : undefined}
-          >
-            <Icon className="size-4 shrink-0" aria-hidden />
-            {!collapsed && <span className="truncate">{label}</span>}
-          </NavLink>
-        );
-      })}
-    </nav>
-  );
-}
 
-function SidebarActions({
-  collapsed,
-  onNavigate,
-}: {
-  collapsed: boolean;
-  onNavigate?: () => void;
-}) {
-  const { t } = useI18n();
-  const { openQuickAdd, setCommandOpen } = useUiStore();
+  if (collapsed) {
+    return (
+      <div className="grid place-items-center border-b border-border/60 py-5">
+        <button
+          type="button"
+          onClick={onExpand}
+          className="grid size-11 place-items-center rounded-full bg-foreground text-background transition-transform hover:scale-[1.03]"
+          aria-label={t("nav.expandSidebar")}
+        >
+          <Banknote className="size-5" />
+        </button>
+      </div>
+    );
+  }
 
   return (
-    <div className="grid gap-1 p-2">
-      <button
-        type="button"
-        onClick={() => {
-          onNavigate?.();
-          setCommandOpen(true);
-        }}
-        title={collapsed ? t("nav.search") : undefined}
-        aria-label={t("nav.search")}
-        className={cn(
-          "flex h-9 items-center gap-3 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
-          collapsed && "justify-center px-0",
-        )}
-      >
-        <Search className="size-4 shrink-0" aria-hidden />
-        {!collapsed && (
-          <>
-            <span className="flex-1 truncate text-left">{t("nav.search")}</span>
-            <kbd className="rounded bg-muted px-1.5 font-mono text-[10px]">⌘K</kbd>
-          </>
-        )}
-      </button>
+    <div className="flex items-center gap-3 border-b border-border/60 px-4 py-5">
+      <div className="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background">
+        <Banknote className="size-5" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-xl font-semibold tracking-tight">
+          dot<span className="text-muted-foreground">Expenses</span>
+        </p>
+        <p className="truncate text-xs text-muted-foreground">{t("nav.workspaceSubtitle")}</p>
+      </div>
       <Button
-        size={collapsed ? "icon" : "sm"}
-        className={cn("gap-2", collapsed ? "mx-auto" : "w-full")}
-        onClick={() => {
-          onNavigate?.();
-          openQuickAdd();
-        }}
-        aria-label={t("nav.quickAdd")}
-        title={collapsed ? t("nav.quickAdd") : undefined}
+        variant="ghost"
+        size="icon"
+        className="size-8 text-muted-foreground"
+        onClick={onExpand}
+        aria-label={t("nav.collapseSidebar")}
       >
-        <Plus className="size-4" aria-hidden />
-        {!collapsed && t("nav.add")}
+        <PanelLeftClose className="size-4" />
       </Button>
     </div>
   );
 }
 
-function SidebarFooter({
-  user,
+function SidebarNav({
   collapsed,
-  onSignOut,
   onNavigate,
-  onExpand,
+  scope,
 }: {
-  user: UserDTO;
   collapsed: boolean;
-  onSignOut: () => void;
   onNavigate?: () => void;
-  onExpand?: () => void;
+  scope: string;
+}) {
+  const { t } = useI18n();
+  const reduce = useReducedMotion();
+  return (
+    <nav className="grid gap-6 px-3 py-4" aria-label={t("nav.main")}>
+      <LayoutGroup id={`sidebar-${scope}`}>
+        {NAV_GROUPS.map((group) => (
+          <div key={group.labelKey} className="grid gap-1">
+            {!collapsed && (
+              <p className="px-3 pb-1 text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                {t(group.labelKey)}
+              </p>
+            )}
+            {group.items.map((item) => {
+              const Icon = item.icon;
+              const label = t(item.labelKey);
+              const end = "end" in item ? item.end : undefined;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={end}
+                  onClick={onNavigate}
+                  title={collapsed ? label : undefined}
+                  className={({ isActive }) =>
+                    cn(
+                      "group relative flex h-10 items-center rounded-xl px-3 text-[14px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                      isActive && "font-medium text-foreground",
+                      collapsed && "justify-center px-0",
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.span
+                          layoutId={`sidebar-active-${scope}`}
+                          className="absolute inset-0 rounded-xl bg-accent"
+                          transition={
+                            reduce
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 520, damping: 40, mass: 0.6 }
+                          }
+                          aria-hidden
+                        />
+                      )}
+                      <span
+                        className={cn(
+                          "relative z-10 flex min-w-0 items-center gap-3",
+                          collapsed && "justify-center",
+                        )}
+                      >
+                        <Icon
+                          className={cn(
+                            "size-4 shrink-0",
+                            isActive ? "text-foreground" : "text-muted-foreground/80",
+                          )}
+                          strokeWidth={1.8}
+                          aria-hidden
+                        />
+                        {!collapsed && <span className="truncate">{label}</span>}
+                      </span>
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </div>
+        ))}
+      </LayoutGroup>
+    </nav>
+  );
+}
+
+function SidebarPlanCard({
+  collapsed,
+  totals,
+  currency,
+}: {
+  collapsed: boolean;
+  totals: { budgetTotal: number; spentTotal: number };
+  currency: string;
+}) {
+  const { t, fmtMoney } = useI18n();
+  if (collapsed) return null;
+
+  const pct =
+    totals.budgetTotal > 0
+      ? Math.min(100, Math.round((totals.spentTotal / totals.budgetTotal) * 100))
+      : 0;
+
+  return (
+    <div className="px-3 pb-3">
+      <Link
+        to="/budgets"
+        className="block w-full rounded-2xl bg-muted/65 p-4 transition-colors hover:bg-muted"
+      >
+        <div className="flex items-center justify-between gap-2 text-[13px] font-medium">
+          <span>{t("sidebar.monthlyPlan")}</span>
+          <span className="tabular-nums text-muted-foreground">
+            {totals.budgetTotal > 0 ? `${pct}%` : "—"}
+          </span>
+        </div>
+        <Progress value={pct} className="mt-3 h-1.5 [&>div]:bg-primary" />
+        <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+          {totals.budgetTotal > 0
+            ? t("sidebar.planUsage", {
+                spent: fmtMoney(totals.spentTotal, currency),
+                total: fmtMoney(totals.budgetTotal, currency),
+              })
+            : t("sidebar.noPlan")}
+        </p>
+        <span className="mt-2 inline-flex text-[11px] font-medium text-foreground">
+          {t("sidebar.viewBudgets")} →
+        </span>
+      </Link>
+    </div>
+  );
+}
+
+function SidebarFooter({
+  collapsed,
+  totals,
+  currency,
+  onNavigate,
+}: {
+  collapsed: boolean;
+  totals: { budgetTotal: number; spentTotal: number };
+  currency: string;
+  onNavigate?: () => void;
 }) {
   const { t } = useI18n();
   const { openSettings } = useUiStore();
 
   return (
-    <div className="grid gap-1 border-t p-2">
-      <div className={cn("flex items-center", collapsed ? "justify-center" : "justify-end")}>
-        <ThemeToggle />
+    <div className="mt-auto border-t border-border/60 pt-2">
+      <div className="px-3 pb-2">
+        <button
+          type="button"
+          onClick={() => {
+            onNavigate?.();
+            openSettings();
+          }}
+          aria-label={t("nav.settings")}
+          className={cn(
+            "flex h-10 w-full items-center gap-3 rounded-xl px-3 text-[14px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+            collapsed && "justify-center px-0",
+          )}
+        >
+          <Settings className="size-4 shrink-0" strokeWidth={1.8} aria-hidden />
+          {!collapsed && <span>{t("nav.settings")}</span>}
+        </button>
       </div>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <button
-            type="button"
-            aria-label={t("nav.accountMenu")}
-            className={cn(
-              "flex items-center gap-2 rounded-md p-1.5 text-left transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50",
-              collapsed ? "justify-center" : "w-full",
-            )}
-          >
-            <Avatar className="size-8">
-              <AvatarFallback className="text-xs">{initials(user.name) || "?"}</AvatarFallback>
-            </Avatar>
-            {!collapsed && (
-              <>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium">{user.name}</span>
-                  <span className="block truncate text-xs text-muted-foreground">{user.email}</span>
-                </span>
-                <MoreHorizontal className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-              </>
-            )}
-          </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          side={collapsed ? "right" : "top"}
-          align={collapsed ? "center" : "start"}
-          className="w-56"
-        >
-          <DropdownMenuLabel>
-            <div className="truncate text-sm font-medium">{user.name}</div>
-            <div className="truncate text-xs font-normal text-muted-foreground">{user.email}</div>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onSelect={() => {
-              onNavigate?.();
-              openSettings();
-            }}
-          >
-            <Settings className="size-4" aria-hidden /> {t("nav.settings")}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={onSignOut} variant="destructive">
-            <LogOut className="size-4" aria-hidden /> {t("nav.signOut")}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      {collapsed && onExpand && (
-        <Button
-          variant="ghost"
-          size="icon"
-          className="mx-auto"
-          onClick={onExpand}
-          aria-label={t("nav.expandSidebar")}
-        >
-          <ChevronRight className="size-4" aria-hidden />
-        </Button>
-      )}
+      <SidebarPlanCard collapsed={collapsed} totals={totals} currency={currency} />
     </div>
   );
 }
 
 export default function AppShell({ loaderData }: Route.ComponentProps) {
   const user: UserDTO = loaderData.user;
+  const { budgetTotals } = loaderData;
   const { t } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
+  const outlet = useOutlet();
+  const reduceMotion = useReducedMotion();
+  const mainRef = useRef<HTMLElement>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { openQuickAdd, openSettings, closeSettings } = useUiStore();
+  const { closeSettings } = useUiStore();
   const [searchParams, setSearchParams] = useSearchParams();
   const handledSettingsRef = useRef<string | null>(null);
 
@@ -252,6 +306,10 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
   useEffect(() => {
     setCollapsed(localStorage.getItem(SIDEBAR_KEY) === "1");
   }, []);
+
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [location.pathname]);
 
   // `/settings` redirects here with ?settings; open the dialog and clean the URL.
   useEffect(() => {
@@ -262,10 +320,10 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
     }
     if (handledSettingsRef.current === flag) return;
     handledSettingsRef.current = flag;
-    openSettings();
+    useUiStore.getState().openSettings();
     if (flag === "linked") toast.success(t("settings.googleLinked"));
     setSearchParams({}, { replace: true });
-  }, [searchParams, setSearchParams, openSettings, t]);
+  }, [searchParams, setSearchParams, t]);
 
   function toggleCollapsed() {
     setCollapsed((prev) => {
@@ -287,12 +345,12 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
       if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "n") {
         e.preventDefault();
-        openQuickAdd();
+        useUiStore.getState().openQuickAdd();
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [openQuickAdd]);
+  }, []);
 
   async function logout() {
     try {
@@ -303,74 +361,44 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
     }
   }
 
+  const activeItem = NAV_ITEMS.find((item) =>
+    item.to === "/" ? location.pathname === "/" : location.pathname.startsWith(item.to),
+  );
+  const currentLabel = activeItem ? t(activeItem.labelKey) : t("nav.dashboard");
+
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="h-svh overflow-hidden">
+      <div className="h-svh overflow-hidden bg-background">
         {/* Desktop sidebar */}
         <aside
           className={cn(
-            "fixed inset-y-0 left-0 z-30 hidden flex-col border-r bg-card transition-[width] md:flex",
-            collapsed ? "w-14" : "w-56",
+            "fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-border/70 bg-card transition-[width] duration-200 md:flex",
+            collapsed ? "w-20" : "w-[300px]",
           )}
         >
-          <div className={cn("flex h-14 items-center border-b px-3", collapsed && "justify-center px-0")}>
-            {collapsed ? (
-              <Logo iconOnly />
-            ) : (
-              <>
-                <Logo className="text-base" />
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="ml-auto size-8 text-muted-foreground"
-                  onClick={toggleCollapsed}
-                  aria-label={t("nav.collapseSidebar")}
-                >
-                  <ChevronLeft className="size-4" aria-hidden />
-                </Button>
-              </>
-            )}
+          <SidebarBrand collapsed={collapsed} onExpand={toggleCollapsed} />
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <SidebarNav collapsed={collapsed} scope="desktop" />
           </div>
-
-          <SidebarActions collapsed={collapsed} />
-
-          <div className="flex-1 overflow-y-auto p-2">
-            <SidebarNav collapsed={collapsed} />
-          </div>
-
           <SidebarFooter
-            user={user}
             collapsed={collapsed}
-            onSignOut={logout}
-            onExpand={collapsed ? toggleCollapsed : undefined}
+            totals={budgetTotals}
+            currency={user.currency}
           />
         </aside>
 
         {/* Mobile navigation */}
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-          <SheetTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon"
-              className="fixed top-4 left-4 z-30 bg-background/80 shadow-sm backdrop-blur md:hidden"
-              aria-label={t("nav.openMenu")}
-            >
-              <Menu className="size-5" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="w-64 p-0">
+          <SheetContent side="left" className="flex w-[300px] flex-col border-r p-0">
             <SheetTitle className="sr-only">{t("nav.navigation")}</SheetTitle>
-            <div className="flex h-14 items-center border-b px-4">
-              <Logo />
-            </div>
-            <SidebarActions collapsed={false} onNavigate={() => setMobileOpen(false)} />
-            <div className="flex-1 overflow-y-auto p-2">
-              <SidebarNav collapsed={false} onNavigate={() => setMobileOpen(false)} />
+            <SidebarBrand collapsed={false} onExpand={() => setMobileOpen(false)} />
+            <div className="flex-1 overflow-y-auto">
+              <SidebarNav collapsed={false} onNavigate={() => setMobileOpen(false)} scope="mobile" />
             </div>
             <SidebarFooter
-              user={user}
               collapsed={false}
-              onSignOut={logout}
+              totals={budgetTotals}
+              currency={user.currency}
               onNavigate={() => setMobileOpen(false)}
             />
           </SheetContent>
@@ -379,24 +407,29 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
         {/* Main column */}
         <div
           className={cn(
-            "flex h-svh min-h-0 flex-col overflow-hidden transition-[padding]",
-            collapsed ? "md:pl-14" : "md:pl-56",
+            "flex h-svh min-h-0 flex-col overflow-hidden transition-[padding] duration-200",
+            collapsed ? "md:pl-20" : "md:pl-[300px]",
           )}
         >
-          <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pt-16 md:p-6">
-            <Outlet />
+          <AppTopBar
+            user={user}
+            currentLabel={currentLabel}
+            onMenu={() => setMobileOpen(true)}
+            onSignOut={logout}
+          />
+          <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div className="mx-auto w-full max-w-[1500px] px-4 pb-12 md:px-8">
+              <motion.div
+                key={location.pathname}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                {outlet}
+              </motion.div>
+            </div>
           </main>
         </div>
-
-        {/* Mobile FAB */}
-        <Button
-          size="icon"
-          className="fixed right-5 bottom-5 z-30 size-14 rounded-full shadow-lg md:hidden"
-          onClick={() => openQuickAdd()}
-          aria-label={t("nav.quickAdd")}
-        >
-          <Plus className="size-6" />
-        </Button>
 
         <CommandMenu />
         <QuickAddDialog />

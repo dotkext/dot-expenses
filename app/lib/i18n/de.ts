@@ -70,6 +70,15 @@ export const de = {
   "nav.signOut": "Abmelden",
   "nav.quit": "Beenden",
   "nav.quickAdd": "Schnell erfassen",
+  "nav.workspace": "Arbeitsbereich",
+  "nav.workspaceSubtitle": "Persönliche Finanzen",
+  "nav.groupWorkspace": "Arbeitsbereich",
+  "nav.groupMoney": "Geld",
+
+  "sidebar.monthlyPlan": "Monatsplan",
+  "sidebar.planUsage": "{spent} von {total} ausgegeben",
+  "sidebar.noPlan": "Noch kein Monatsbudget.",
+  "sidebar.viewBudgets": "Budgets ansehen",
 
   "auth.dotNetworkApp": "Eine dotNetwork-App",
   "auth.welcomeBack": "Willkommen zurück",
@@ -96,6 +105,9 @@ export const de = {
   "splash.loading": "Arbeitsbereich wird vorbereitet",
 
   "dashboard.title": "Übersicht",
+  "dashboard.greeting": "Hallo, {name}",
+  "dashboard.greetingSubtitle": "So bewegt sich dein Geld diesen Monat.",
+  "dashboard.nextScheduled": "Nächster Termin",
   "dashboard.amountsIn": "Beträge in {currency}",
   "dashboard.otherCount": "Sonstige ({count})",
 
@@ -342,7 +354,7 @@ export const de = {
   "settings.google.title": "Google-Konto",
   "settings.google.enabled": "Verknüpfe Google für Anmeldung mit einem Klick.",
   "settings.google.disabled":
-    "Auf diesem Server nicht konfiguriert (GOOGLE_CLIENT_ID und GOOGLE_CLIENT_SECRET setzen).",
+    "Auf diesem Server nicht konfiguriert. Bitte den Administrator, es einzurichten.",
   "settings.google.linked": "Verknüpft",
   "settings.google.unlink": "Trennen",
   "settings.google.setPasswordFirst": "Zuerst ein Passwort festlegen",
@@ -374,6 +386,10 @@ export const de = {
   "settings.rates.overridesTitle": "Manuelle Kurse",
   "settings.rates.overridesDescription":
     "1 Einheit der Währung = X {currency}. Hat Vorrang vor automatischen Kursen – nützlich für Währungen, die die EZB nicht abdeckt.",
+  "settings.rates.listTitle": "Umrechnungskurse",
+  "settings.rates.listDescription": "1 Einheit jeder Währung umgerechnet in {currency}.",
+  "settings.rates.noRates": "Keine Umrechnungskurse verfügbar.",
+  "settings.rates.manual": "Manuell",
   "settings.rates.none": "Keine manuellen Kurse.",
   "settings.rates.removeAria": "Kurs für {currency} entfernen",
   "settings.rates.rateLabel": "1 X = ? {currency}",
@@ -427,6 +443,7 @@ export const de = {
   "widgets.income": "Einnahmen",
   "widgets.expenses": "Ausgaben",
   "widgets.net": "Netto",
+  "widgets.netThisMonth": "Netto diesen Monat",
   "widgets.savingsRate": "Sparquote",
   "widgets.vsLastMonth": "{amount} gegenüber letztem Monat",
   "widgets.noDataLastMonth": "Keine Daten im letzten Monat",
