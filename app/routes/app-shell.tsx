@@ -86,7 +86,7 @@ function SidebarBrand({ collapsed, onExpand }: { collapsed: boolean; onExpand: (
         <button
           type="button"
           onClick={onExpand}
-          className="grid size-11 place-items-center rounded-full bg-foreground text-background transition-transform hover:scale-[1.03]"
+          className="grid size-12 place-items-center rounded-full bg-foreground text-background transition-transform hover:scale-[1.03]"
           aria-label={t("nav.expandSidebar")}
         >
           <Banknote className="size-5" />
@@ -97,11 +97,11 @@ function SidebarBrand({ collapsed, onExpand }: { collapsed: boolean; onExpand: (
 
   return (
     <div className="flex items-center gap-3 border-b border-border/60 px-4 py-5">
-      <div className="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background">
+      <div className="grid size-12 shrink-0 place-items-center rounded-full bg-foreground text-background">
         <Banknote className="size-5" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-xl font-semibold tracking-tight">
+        <p className="truncate text-[22px] font-semibold tracking-tight">
           dot<span className="text-muted-foreground">Expenses</span>
         </p>
         <p className="truncate text-xs text-muted-foreground">{t("nav.workspaceSubtitle")}</p>
@@ -143,7 +143,7 @@ function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?
                 title={collapsed ? label : undefined}
                 className={({ isActive }) =>
                   cn(
-                    "group flex h-12 items-center gap-3 rounded-xl px-3 text-base font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                    "group flex h-[52px] items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
                     isActive && "bg-accent text-foreground",
                     collapsed && "justify-center px-0",
                   )
@@ -240,7 +240,7 @@ function SidebarFooter({
           }}
           aria-label={t("nav.settings")}
           className={cn(
-            "flex h-11 w-full items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+            "flex h-[52px] w-full items-center gap-3 rounded-xl px-3 text-[17px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
             collapsed && "justify-center px-0",
           )}
         >
@@ -333,7 +333,7 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
         <aside
           className={cn(
             "fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-border/70 bg-card transition-[width] duration-200 md:flex",
-            collapsed ? "w-20" : "w-[280px]",
+            collapsed ? "w-20" : "w-[300px]",
           )}
         >
           <SidebarBrand collapsed={collapsed} onExpand={toggleCollapsed} />
@@ -368,7 +368,7 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
         <div
           className={cn(
             "flex h-svh min-h-0 flex-col overflow-hidden transition-[padding] duration-200",
-            collapsed ? "md:pl-20" : "md:pl-[280px]",
+            collapsed ? "md:pl-20" : "md:pl-[300px]",
           )}
         >
           <AppTopBar
