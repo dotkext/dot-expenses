@@ -170,7 +170,7 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
               <Banknote className="size-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-lg font-semibold tracking-tight">
+              <p className="truncate text-xl font-semibold tracking-tight">
                 dot<span className="text-muted-foreground">Expenses</span>
               </p>
               <p className="truncate text-xs text-muted-foreground">
@@ -182,7 +182,7 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
           <nav className="grid gap-6 px-3 py-4" aria-label={t("nav.main")}>
             {NAV_GROUPS.map((group) => (
               <div key={group.labelKey} className="grid gap-1">
-                <p className="px-3 pb-1 text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
                   {t(group.labelKey)}
                 </p>
                 {group.items.map((item) => {
@@ -194,7 +194,7 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
                       type="button"
                       onClick={() => setPage(item.id)}
                       className={cn(
-                        "flex h-11 items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                        "flex h-12 items-center gap-3 rounded-xl px-3 text-left text-base font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
                         active && "bg-accent text-foreground",
                       )}
                     >

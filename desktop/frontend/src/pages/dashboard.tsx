@@ -69,7 +69,7 @@ export function DashboardPage({
                   <span className="grid size-9 place-items-center rounded-full bg-muted text-muted-foreground">
                     <Scale className="size-4" strokeWidth={1.8} />
                   </span>
-                  <span className="text-sm font-medium">{t("widgets.name.net")}</span>
+                  <span className="text-[15px] font-medium text-muted-foreground">{t("widgets.name.net")}</span>
                 </div>
 
                 {next && (
@@ -94,8 +94,8 @@ export function DashboardPage({
                 <div>
                   <p className="text-sm text-muted-foreground">{t("widgets.netThisMonth")}</p>
                   <p
-                    className={`mt-1 truncate text-4xl font-semibold tracking-[-0.04em] tabular-nums ${
-                      summary.totals.net >= 0 ? "text-income" : "text-expense"
+                    className={`mt-1 truncate text-[2.5rem] leading-none font-semibold tracking-[-0.045em] tabular-nums ${
+                      summary.totals.net >= 0 ? "text-foreground" : "text-expense"
                     }`}
                   >
                     {fmtMoney(summary.totals.net, currency)}
@@ -136,7 +136,7 @@ export function DashboardPage({
                   <Breakdown
                     label={t("widgets.net")}
                     value={fmtMoney(summary.totals.net, currency)}
-                    dot="bg-chart-3"
+                    dot="bg-muted-foreground"
                   />
                 </div>
               </CardContent>
@@ -148,7 +148,7 @@ export function DashboardPage({
                   <span className="grid size-9 place-items-center rounded-full bg-muted text-muted-foreground">
                     <PiggyBank className="size-4" strokeWidth={1.8} />
                   </span>
-                  <span className="text-sm font-medium">{t("widgets.name.savingsRate")}</span>
+                  <span className="text-[15px] font-medium text-muted-foreground">{t("widgets.name.savingsRate")}</span>
                 </div>
                 <div>
                   <p className="text-5xl font-semibold tracking-[-0.05em] tabular-nums">
@@ -189,13 +189,13 @@ export function DashboardPage({
           <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
             <Card>
               <CardContent className="p-4">
-                <h2 className="mb-4 text-sm font-semibold">{t("widgets.name.cashflow")}</h2>
+                <h2 className="mb-4 text-[15px] font-medium text-muted-foreground">{t("widgets.name.cashflow")}</h2>
                 <CashFlow summary={summary} />
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4">
-                <h2 className="mb-4 text-sm font-semibold">{t("widgets.name.categories")}</h2>
+                <h2 className="mb-4 text-[15px] font-medium text-muted-foreground">{t("widgets.name.categories")}</h2>
                 <ul className="grid gap-2 text-xs">
                   {summary.categories.slice(0, 6).map((category) => (
                     <li key={category.categoryId || "none"} className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export function DashboardPage({
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
               <CardContent className="p-4">
-                <h2 className="mb-3 text-sm font-semibold">{t("widgets.name.recent")}</h2>
+                <h2 className="mb-3 text-[15px] font-medium text-muted-foreground">{t("widgets.name.recent")}</h2>
                 <ul className="grid gap-1">
                   {summary.recent.map((tx) => (
                     <li key={tx.id} className="flex items-center gap-2 rounded-md px-1 py-1.5 text-sm">
@@ -249,7 +249,7 @@ export function DashboardPage({
             </Card>
             <Card>
               <CardContent className="p-4">
-                <h2 className="mb-3 text-sm font-semibold">{t("widgets.name.accounts")}</h2>
+                <h2 className="mb-3 text-[15px] font-medium text-muted-foreground">{t("widgets.name.accounts")}</h2>
                 <ul className="grid gap-2">
                   {summary.accounts.map((account) => (
                     <li key={account.id} className="flex items-center justify-between gap-3 text-sm">
@@ -293,7 +293,7 @@ function CashFlow({ summary }: { summary: DashboardSummary }) {
         <div key={point.month} className="flex h-full min-w-0 flex-1 flex-col justify-end gap-1">
           <div className="flex h-full items-end justify-center gap-1">
             <div
-              className="w-2.5 rounded-t bg-income/80"
+              className="w-2.5 rounded-t bg-muted-foreground/25"
               style={{ height: point.income > 0 ? `${Math.max(2, (point.income / max) * 100)}%` : 0 }}
               title={fmtMoney(point.income, summary.baseCurrency)}
             />

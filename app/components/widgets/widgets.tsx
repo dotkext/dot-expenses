@@ -203,8 +203,8 @@ export function NetWidget({ summary }: WidgetProps) {
       <div className="min-w-0">
         <p className="text-sm text-muted-foreground">{t("widgets.netThisMonth")}</p>
         <p
-          className={`mt-1 truncate text-4xl font-semibold tracking-[-0.04em] tabular-nums ${
-            tone === "income" ? "text-income" : "text-expense"
+          className={`mt-1 truncate text-[2.625rem] leading-none font-semibold tracking-[-0.045em] tabular-nums ${
+            tone === "income" ? "text-foreground" : "text-expense"
           }`}
         >
           {fmtMoney(net, c)}
@@ -234,7 +234,7 @@ export function NetWidget({ summary }: WidgetProps) {
       <div className="mt-auto grid grid-cols-3 gap-2 border-t border-border/70 pt-4">
         <Breakdown label={t("widgets.income")} value={fmtMoney(summary.totals.income, c)} dot="bg-chart-1" />
         <Breakdown label={t("widgets.expenses")} value={fmtMoney(summary.totals.expense, c)} dot="bg-chart-2" />
-        <Breakdown label={t("widgets.net")} value={fmtMoney(net, c)} dot="bg-chart-3" />
+        <Breakdown label={t("widgets.net")} value={fmtMoney(net, c)} dot="bg-muted-foreground" />
       </div>
     </div>
   );
@@ -345,7 +345,8 @@ export function CashFlowWidget({ summary }: WidgetProps) {
           <Bar
             dataKey="income"
             name={t("widgets.income")}
-            fill="var(--chart-1)"
+            fill="var(--muted-foreground)"
+            fillOpacity={0.28}
             radius={[6, 6, 0, 0]}
           />
           <Bar

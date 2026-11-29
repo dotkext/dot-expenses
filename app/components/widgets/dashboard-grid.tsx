@@ -109,7 +109,7 @@ function WidgetFrame({
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
           <Icon className="size-4" strokeWidth={1.8} aria-hidden />
         </span>
-        <span className="truncate text-sm font-medium">{title}</span>
+        <span className="truncate text-[15px] font-medium text-muted-foreground">{title}</span>
         {editing && onRemove && (
           <Button
             variant="ghost"
