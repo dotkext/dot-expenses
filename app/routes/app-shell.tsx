@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from "react-router";
+import { Link, NavLink, useLocation, useNavigate, useOutlet, useSearchParams } from "react-router";
+import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import type { Route } from "./+types/app-shell";
 
 import { AppTopBar } from "@/components/features/app-top-bar";
@@ -119,54 +120,84 @@ function SidebarBrand({ collapsed, onExpand }: { collapsed: boolean; onExpand: (
   );
 }
 
-function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
+function SidebarNav({
+  collapsed,
+  onNavigate,
+  scope,
+}: {
+  collapsed: boolean;
+  onNavigate?: () => void;
+  scope: string;
+}) {
   const { t } = useI18n();
+  const reduce = useReducedMotion();
   return (
     <nav className="grid gap-6 px-3 py-4" aria-label={t("nav.main")}>
-      {NAV_GROUPS.map((group) => (
-        <div key={group.labelKey} className="grid gap-1">
-          {!collapsed && (
-            <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-              {t(group.labelKey)}
-            </p>
-          )}
-          {group.items.map((item) => {
-            const Icon = item.icon;
-            const label = t(item.labelKey);
-            const end = "end" in item ? item.end : undefined;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={end}
-                onClick={onNavigate}
-                title={collapsed ? label : undefined}
-                className={({ isActive }) =>
-                  cn(
-                    "group flex h-12 items-center gap-3 rounded-xl px-3 text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
-                    isActive && "bg-accent font-medium text-foreground",
-                    collapsed && "justify-center px-0",
-                  )
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <Icon
-                      className={cn(
-                        "size-[18px] shrink-0",
-                        isActive ? "text-foreground" : "text-muted-foreground/80",
+      <LayoutGroup id={`sidebar-${scope}`}>
+        {NAV_GROUPS.map((group) => (
+          <div key={group.labelKey} className="grid gap-1">
+            {!collapsed && (
+              <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                {t(group.labelKey)}
+              </p>
+            )}
+            {group.items.map((item) => {
+              const Icon = item.icon;
+              const label = t(item.labelKey);
+              const end = "end" in item ? item.end : undefined;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={end}
+                  onClick={onNavigate}
+                  title={collapsed ? label : undefined}
+                  className={({ isActive }) =>
+                    cn(
+                      "group relative flex h-12 items-center rounded-xl px-3 text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                      isActive && "font-medium text-foreground",
+                      collapsed && "justify-center px-0",
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.span
+                          layoutId={`sidebar-active-${scope}`}
+                          className="absolute inset-0 rounded-xl bg-accent"
+                          transition={
+                            reduce
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 520, damping: 40, mass: 0.6 }
+                          }
+                          aria-hidden
+                        />
                       )}
-                      strokeWidth={1.8}
-                      aria-hidden
-                    />
-                    {!collapsed && <span className="truncate">{label}</span>}
-                  </>
-                )}
-              </NavLink>
-            );
-          })}
-        </div>
-      ))}
+                      <span
+                        className={cn(
+                          "relative z-10 flex min-w-0 items-center gap-3",
+                          collapsed && "justify-center",
+                        )}
+                      >
+                        <Icon
+                          className={cn(
+                            "size-[18px] shrink-0",
+                            isActive ? "text-foreground" : "text-muted-foreground/80",
+                          )}
+                          strokeWidth={1.8}
+                          aria-hidden
+                        />
+                        {!collapsed && <span className="truncate">{label}</span>}
+                      </span>
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </div>
+        ))}
+      </LayoutGroup>
     </nav>
   );
 }
@@ -259,6 +290,9 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
+  const outlet = useOutlet();
+  const reduceMotion = useReducedMotion();
+  const mainRef = useRef<HTMLElement>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { closeSettings } = useUiStore();
@@ -270,6 +304,10 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
   useEffect(() => {
     setCollapsed(localStorage.getItem(SIDEBAR_KEY) === "1");
   }, []);
+
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [location.pathname]);
 
   // `/settings` redirects here with ?settings; open the dialog and clean the URL.
   useEffect(() => {
@@ -338,7 +376,7 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
         >
           <SidebarBrand collapsed={collapsed} onExpand={toggleCollapsed} />
           <div className="min-h-0 flex-1 overflow-y-auto">
-            <SidebarNav collapsed={collapsed} />
+            <SidebarNav collapsed={collapsed} scope="desktop" />
           </div>
           <SidebarFooter
             collapsed={collapsed}
@@ -353,7 +391,7 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
             <SheetTitle className="sr-only">{t("nav.navigation")}</SheetTitle>
             <SidebarBrand collapsed={false} onExpand={() => setMobileOpen(false)} />
             <div className="flex-1 overflow-y-auto">
-              <SidebarNav collapsed={false} onNavigate={() => setMobileOpen(false)} />
+              <SidebarNav collapsed={false} onNavigate={() => setMobileOpen(false)} scope="mobile" />
             </div>
             <SidebarFooter
               collapsed={false}
@@ -377,9 +415,16 @@ export default function AppShell({ loaderData }: Route.ComponentProps) {
             onMenu={() => setMobileOpen(true)}
             onSignOut={logout}
           />
-          <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <div className="mx-auto w-full max-w-[1500px] px-4 pb-12 md:px-8">
-              <Outlet />
+              <motion.div
+                key={location.pathname}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                {outlet}
+              </motion.div>
             </div>
           </main>
         </div>

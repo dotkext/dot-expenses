@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import {
   Banknote,
   CalendarClock,
@@ -126,6 +127,8 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [budgetTotals, setBudgetTotals] = useState({ total: 0, spent: 0 });
   const { t, fmtMoney } = useI18n();
+  const reduceMotion = useReducedMotion();
+  const mainRef = useRef<HTMLElement>(null);
 
   async function refresh() {
     try {
@@ -152,6 +155,10 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
       cancelled = true;
     };
   }, [refreshKey]);
+
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [page]);
 
   const currentItem = NAV_ITEMS.find((item) => item.id === page);
   const currentLabel = currentItem ? t(currentItem.key) : t("nav.dashboard");
@@ -180,37 +187,53 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
           </div>
 
           <nav className="grid gap-6 px-3 py-4" aria-label={t("nav.main")}>
-            {NAV_GROUPS.map((group) => (
-              <div key={group.labelKey} className="grid gap-1">
-                <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-                  {t(group.labelKey)}
-                </p>
-                {group.items.map((item) => {
-                  const Icon = item.icon;
-                  const active = page === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setPage(item.id)}
-                      className={cn(
-                        "flex h-12 items-center gap-3 rounded-xl px-3 text-left text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
-                        active && "bg-accent font-medium text-foreground",
-                      )}
-                    >
-                      <Icon
+            <LayoutGroup id="desktop-sidebar">
+              {NAV_GROUPS.map((group) => (
+                <div key={group.labelKey} className="grid gap-1">
+                  <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                    {t(group.labelKey)}
+                  </p>
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    const active = page === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setPage(item.id)}
                         className={cn(
-                          "size-[18px] shrink-0",
-                          active ? "text-foreground" : "text-muted-foreground/80",
+                          "relative flex h-12 items-center rounded-xl px-3 text-left text-[15px] font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                          active && "font-medium text-foreground",
                         )}
-                        strokeWidth={1.8}
-                      />
-                      <span className="truncate">{t(item.key)}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="desktop-sidebar-active"
+                            className="absolute inset-0 rounded-xl bg-accent"
+                            transition={
+                              reduceMotion
+                                ? { duration: 0 }
+                                : { type: "spring", stiffness: 520, damping: 40, mass: 0.6 }
+                            }
+                            aria-hidden
+                          />
+                        )}
+                        <span className="relative z-10 flex min-w-0 items-center gap-3">
+                          <Icon
+                            className={cn(
+                              "size-[18px] shrink-0",
+                              active ? "text-foreground" : "text-muted-foreground/80",
+                            )}
+                            strokeWidth={1.8}
+                          />
+                          <span className="truncate">{t(item.key)}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </LayoutGroup>
           </nav>
 
           <div className="mt-auto border-t border-border/60 pt-2">
@@ -322,26 +345,31 @@ function DesktopApp({ initialBoot }: { initialBoot: Bootstrap }) {
             </div>
           </div>
 
-          <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <div className="mx-auto w-full max-w-[1500px] px-5 pb-10 md:px-8">
-              {page === "dashboard" && (
-                <DashboardPage boot={boot} refreshKey={refreshKey} />
-              )}
-              {page === "transactions" && (
-                <TransactionsPage boot={boot} refreshKey={refreshKey} />
-              )}
-              {page === "planned" && (
-                <PlannedPage boot={boot} refreshKey={refreshKey} onChanged={refresh} />
-              )}
-              {page === "recurring" && (
-                <RecurringPage boot={boot} refreshKey={refreshKey} onChanged={refresh} />
-              )}
-              {page === "budgets" && (
-                <BudgetsPage boot={boot} refreshKey={refreshKey} onChanged={refresh} />
-              )}
-              {page === "accounts" && (
-                <AccountsPage boot={boot} refreshKey={refreshKey} onChanged={refresh} />
-              )}
+              <motion.div
+                key={page}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                {page === "dashboard" && <DashboardPage boot={boot} refreshKey={refreshKey} />}
+                {page === "transactions" && (
+                  <TransactionsPage boot={boot} refreshKey={refreshKey} />
+                )}
+                {page === "planned" && (
+                  <PlannedPage boot={boot} refreshKey={refreshKey} onChanged={refresh} />
+                )}
+                {page === "recurring" && (
+                  <RecurringPage boot={boot} refreshKey={refreshKey} onChanged={refresh} />
+                )}
+                {page === "budgets" && (
+                  <BudgetsPage boot={boot} refreshKey={refreshKey} onChanged={refresh} />
+                )}
+                {page === "accounts" && (
+                  <AccountsPage boot={boot} refreshKey={refreshKey} onChanged={refresh} />
+                )}
+              </motion.div>
             </div>
           </main>
         </div>

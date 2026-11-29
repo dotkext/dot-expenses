@@ -188,9 +188,21 @@ the same visual slots are filled with finance content.
 
 ## Motion
 
-- 150–200 ms ease for hovers, active pills, dialogs and progress changes.
-- No entrance animations on page load beyond the existing splash.
-- Respect `prefers-reduced-motion`; the splash already disables its animation.
+- Page transitions use **Framer Motion**. Only the content area animates: a
+  200 ms opacity fade with a small 8–10 px upward drift, easing out. The shell,
+  sidebar and top bar stay fixed.
+- The sidebar active item uses a shared-layout spring animation, so the grey
+  pill glides between items. It falls back to an instant switch when reduced
+  motion is requested.
+- Route changes intentionally fade the incoming page in without waiting for the
+  previous page to exit. This keeps navigation snappy and avoids holding old
+  route data during a transition.
+- Hover and press states stay on CSS transitions (`background`, `border`,
+  `translate`) rather than animating whole cards or lists. This keeps the
+  interaction cost low and avoids layout work on every pointer move.
+- The desktop app mirrors the same page fade and shared-layout sidebar pill.
+- Respect `prefers-reduced-motion`; the splash animation already disables
+  itself, and motion components switch to instant state changes.
 
 ## Accessibility
 
