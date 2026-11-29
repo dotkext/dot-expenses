@@ -354,7 +354,7 @@ export const de = {
   "settings.google.title": "Google-Konto",
   "settings.google.enabled": "Verknüpfe Google für Anmeldung mit einem Klick.",
   "settings.google.disabled":
-    "Auf diesem Server nicht konfiguriert (GOOGLE_CLIENT_ID und GOOGLE_CLIENT_SECRET setzen).",
+    "Auf diesem Server nicht konfiguriert. Bitte den Administrator, es einzurichten.",
   "settings.google.linked": "Verknüpft",
   "settings.google.unlink": "Trennen",
   "settings.google.setPasswordFirst": "Zuerst ein Passwort festlegen",

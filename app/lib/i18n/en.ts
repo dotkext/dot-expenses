@@ -387,7 +387,7 @@ export const en = {
   "settings.google.title": "Google account",
   "settings.google.enabled": "Link Google for one-click sign-in.",
   "settings.google.disabled":
-    "Not configured on this server (set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET).",
+    "Not configured on this server. Ask your administrator to configure it.",
   "settings.google.linked": "Linked",
   "settings.google.unlink": "Unlink",
   "settings.google.setPasswordFirst": "Set a password first",

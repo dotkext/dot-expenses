@@ -388,7 +388,7 @@ export const ro = {
   "settings.google.title": "Cont Google",
   "settings.google.enabled": "Conectează Google pentru autentificare cu un singur clic.",
   "settings.google.disabled":
-    "Neconfigurat pe acest server (setează GOOGLE_CLIENT_ID și GOOGLE_CLIENT_SECRET).",
+    "Neconfigurat pe acest server. Cere administratorului să îl configureze.",
   "settings.google.linked": "Conectat",
   "settings.google.unlink": "Deconectează",
   "settings.google.setPasswordFirst": "Setează mai întâi o parolă",

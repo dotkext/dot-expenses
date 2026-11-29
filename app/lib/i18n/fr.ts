@@ -392,7 +392,7 @@ export const fr = {
   "settings.google.title": "Compte Google",
   "settings.google.enabled": "Liez Google pour une connexion en un clic.",
   "settings.google.disabled":
-    "Non configuré sur ce serveur (définissez GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET).",
+    "Non configuré sur ce serveur. Demandez à votre administrateur de le configurer.",
   "settings.google.linked": "Lié",
   "settings.google.unlink": "Dissocier",
   "settings.google.setPasswordFirst": "Définissez d’abord un mot de passe",

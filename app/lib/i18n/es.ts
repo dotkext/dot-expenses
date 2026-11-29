@@ -352,7 +352,7 @@ export const es = {
   "settings.google.title": "Cuenta de Google",
   "settings.google.enabled": "Vincula Google para iniciar sesión con un clic.",
   "settings.google.disabled":
-    "No está configurado en este servidor (define GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET).",
+    "No está configurado en este servidor. Pide a tu administrador que lo configure.",
   "settings.google.linked": "Vinculada",
   "settings.google.unlink": "Desvincular",
   "settings.google.setPasswordFirst": "Establece primero una contraseña",
